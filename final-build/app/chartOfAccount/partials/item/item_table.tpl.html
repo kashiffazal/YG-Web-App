@@ -1,0 +1,71 @@
+<div>
+<!--======================= Filter and item per page ======================-->
+  <div class="row">
+    <div class="col-md-2 col-sm-4 col-xs-12">
+      <label for="search">Search:</label>
+      <input ng-model="searchData_item" id="search" class="form-control" placeholder="Filter data">
+    </div><!--End col-md-2-->
+    <div class="col-md-8 col-sm-4 col-xs-12"></div><!--End col-md-8-->
+    <div class="col-md-2 col-sm-4 col-xs-12" style="text-align:right">
+      <label for="search">Items per page:</label>
+      <input type="number" min="1" max="100" class="form-control" ng-model="pageSize['items']">
+    </div><!--End col-md-2-->
+  </div><!--End Row-->
+  <br/>
+  <!--==================== /End Filter and item per page ====================-->
+  <!--============================= Table Start =============================-->
+  <div id="no-more-tables" style="border:0px solid red;overflow-x: initial;">
+
+    <table class="table table-bordered table-striped table-condensed table-hover">
+      <thead>
+        <tr class="sortHeading">
+            <th width="5%"><div ng-click="sort('sr','items')">Sr <span ng-class="(sortType['items'] == 'sr' && sortReverse['items']) ? 'fa fa-sort-asc' : (sortType['items'] == 'sr' && !sortReverse['items']) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="19%"><div ng-click="sort('item_name','items')">Item Name<span ng-class="(sortType['items'] == 'item_name' && sortReverse['items']) ? 'fa fa-sort-desc' : (sortType['items'] == 'item_name' && !sortReverse['items']) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('item_abbr','items')">Item Abbr<span ng-class="(sortType['items'] == 'item_abbr' && sortReverse['items']) ? 'fa fa-sort-desc' : (sortType['items'] == 'item_abbr' && !sortReverse['items']) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="61%"><div ng-click="sort('item_desc','items')">Description<span ng-class="(sortType['items'] == 'item_desc' && sortReverse['items']) ? 'fa fa-sort-asc' : (sortType['items'] == 'item_desc' && !sortReverse['items']) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="5%">Action</th>
+        </tr>
+      </thead>
+      <tbody class="fadeInUp animated" ng-hide="filtered_item.length != 0"><tr><td colspan="7"><div class="noRecordFoundError">No Record Found</div></td></tr></tbody>
+      <tbody ng-show="filtered_item.length != 0">
+        <tr pagination-id="items"  dir-paginate="data in filtered_item = (data['items'] | filter:searchData_item) | orderBy:sortType['items']:sortReverse['items'] | itemsPerPage: pageSize['items'] track by $index" current-page="currentPage['items']">
+            <td data-title="Sr">{{data.sr}}</td>
+            <td data-title="Item Name">{{data.item_name}}</td>
+            <td data-title="Item Abbr">{{data.item_abbr}}</td>
+            <td data-title="Description">
+              <span ng-show="data.item_desc">{{data.item_desc}}</span>
+              <span ng-hide="data.item_desc">-</span>
+            </td>
+            <td data-title="Action" class="text-center">
+              <button class="btn btn-primary btn-xs" ng-click="editData(data)"><i class="fa fa-edit"></i></button>
+            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div><!--End no-more-tables-->
+  <!--========================== /End Table Start ===========================-->
+  <!--========================== Pagination Area ===========================-->
+  <div class="row" style="margin-top: -10px;">
+    <div class="col-md-6 col-sm-6 col-xs-12 dataTables_info">
+      <span ng-show="filtered_item.length != 0">
+        <br/>Showing
+        <span ng-hide="searchData_item">{{(currentPage['items'] * pageSize['items']) - pageSize['items'] + 1}} to
+          <span>{{((currentPage['items'] * pageSize['items']) > filtered_item.length ? filtered_item.length : (currentPage['items'] * pageSize['items']))}}</span> from
+        </span>
+         {{filtered_item.length}} records
+        <span ng-show="searchData_item && filtered_item.length > pageSize['items']">in all pages </span>
+        <span ng-show="searchData_item">(filtered from {{data['items'].length}} total records)</span>
+        <br/><br/>
+      </span>
+    </div><!--End col-md-6-->
+    <div class="col-md-6 col-sm-6 col-xs-12" style="text-align:right">
+      <dir-pagination-controls pagination-id="items" boundary-links="true" on-page-change=""></dir-pagination-controls>
+    </div><!--End col-md-6-->
+  </div><!--End Row-->
+  <!--======================== /End Pagination Area ========================-->
+
+
+</div>
+
+
+

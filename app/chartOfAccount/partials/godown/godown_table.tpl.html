@@ -1,0 +1,70 @@
+<div>
+<!--======================= Filter and item per page ======================-->
+  <div class="row">
+    <div class="col-md-2 col-sm-4 col-xs-12">
+      <label for="search">Search:</label>
+      <input ng-model="searchData_godown" id="search" class="form-control" placeholder="Filter data">
+    </div><!--End col-md-2-->
+    <div class="col-md-8 col-sm-4 col-xs-12"></div><!--End col-md-8-->
+    <div class="col-md-2 col-sm-4 col-xs-12" style="text-align:right">
+      <label for="search">Items per page:</label>
+      <input type="number" min="1" max="100" class="form-control" ng-model="pageSize['godown']">
+    </div><!--End col-md-2-->
+  </div><!--End Row-->
+  <br/>
+  <!--==================== /End Filter and item per page ====================-->
+  <!--============================= Table Start =============================-->
+  <div id="no-more-tables" style="border:0px solid red;overflow-x: initial;">
+    <table class="table table-bordered table-striped table-condensed table-hover">
+      <thead>
+        <tr class="sortHeading">
+            <th width="5%"><div ng-click="sort('sr','godown')">Sr <span ng-class="(sortType['godown'] == 'sr' && sortReverse['godown']) ? 'fa fa-sort-asc' : (sortType['godown'] == 'sr' && !sortReverse['godown']) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="19%"><div ng-click="sort('godown_name','godown')">Godown Name<span ng-class="(sortType['godown'] == 'godown_name' && sortReverse['godown']) ? 'fa fa-sort-desc' : (sortType['godown'] == 'godown_name' && !sortReverse['godown']) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('godown_abbr','godown')">Godown Abbr<span ng-class="(sortType['godown'] == 'godown_abbr' && sortReverse['godown']) ? 'fa fa-sort-desc' : (sortType['godown'] == 'godown_abbr' && !sortReverse['godown']) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="61%"><div ng-click="sort('godown_desc','godown')">Description<span ng-class="(sortType['godown'] == 'godown_desc' && sortReverse['godown']) ? 'fa fa-sort-asc' : (sortType['godown'] == 'godown_desc' && !sortReverse['godown']) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="5%">Action</th>
+        </tr>
+      </thead>
+      <tbody class="fadeInUp animated" ng-hide="filtered_godown.length != 0"><tr><td colspan="7"><div class="noRecordFoundError">No Record Found</div></td></tr></tbody>
+      <tbody ng-show="filtered_godown.length != 0">
+        <tr pagination-id="godown" dir-paginate="data in filtered_godown = (data['godown'] | filter:searchData_godown) | orderBy:sortType['godown']:sortReverse['godown'] | itemsPerPage: pageSize['godown'] track by $index" current-page="currentPage['godown']">
+            <td data-title="Sr">{{data.sr}}</td>
+            <td data-title="Godown Name">{{data.godown_name}}</td>
+            <td data-title="Godown Abbr">{{data.godown_abbr}}</td>
+            <td data-title="Description">
+              <span ng-show="data.godown_desc">{{data.godown_desc}}</span>
+              <span ng-hide="data.godown_desc">-</span>
+            </td>
+            <td data-title="Action" class="text-center">
+              <button class="btn btn-primary btn-xs" ng-click="editData(data)"><i class="fa fa-edit"></i></button>
+            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div><!--End no-more-tables-->
+  <!--========================== /End Table Start ===========================-->
+  <!--========================== Pagination Area ===========================-->
+  <div class="row" style="margin-top: -10px;">
+    <div class="col-md-6 col-sm-6 col-xs-12 dataTables_info">
+      <span ng-show="filtered_godown.length != 0">
+        <br/>Showing
+        <span ng-hide="searchData_godown">{{(currentPage['godown'] * pageSize['godown']) - pageSize['godown'] + 1}} to
+          <span>{{((currentPage['godown'] * pageSize['godown']) > filtered_godown.length ? filtered_godown.length : (currentPage['godown'] * pageSize['godown']))}}</span> from
+        </span>
+         {{filtered_godown.length}} records
+        <span ng-show="searchData_godown && filtered_godown.length > pageSize['godown']">in all pages </span>
+        <span ng-show="searchData_godown">(filtered from {{data['godown'].length}} total records)</span>
+        <br/><br/>
+      </span>
+    </div><!--End col-md-6-->
+    <div class="col-md-6 col-sm-6 col-xs-12" style="text-align:right">
+      <dir-pagination-controls pagination-id="godown" boundary-links="true" on-page-change=""></dir-pagination-controls>
+    </div><!--End col-md-6-->
+  </div><!--End Row-->
+  <!--======================== /End Pagination Area ========================-->
+
+
+</div>
+
+
+

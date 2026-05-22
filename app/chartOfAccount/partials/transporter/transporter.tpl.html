@@ -1,0 +1,42 @@
+<div ng-class="objModal.id ? 'alert alert-warning fade in editShowFront' : ''">
+  <form ng-submit="addData(objModal)">
+    <div class="row">
+      <div class="col-md-2 col-sm-6 col-xs-12">
+        <label>Transporter Name*</label>
+        <input type="text" class="form-control" ng-model="objModal.transporter_name" placeholder="e.g. Kashif Fazal" required/>
+      </div><!--End col-md-3-->
+      <div class="col-md-2 col-sm-6 col-xs-12">
+        <label>Abbreviation*</label>
+        <input type="text" class="form-control" ng-model="objModal.transporter_abbr"placeholder="e.g. KF" required/>
+      </div><!--End col-md-3-->
+      <div class="col-md-6 col-sm-12 col-xs-12">
+        <label>Description <span style="font-size:10px">(Optional)</span></label>
+        <input type="text" class="form-control" ng-model="objModal.transporter_desc" placeholder="Type description" />
+      </div><!--End col-md-6-->
+      <div class="col-md-2 col-sm-6 col-xs-12">
+        <label class="visible-h">.</label>
+        <button ng-hide="objModal.id" type="submit" class="btn btn-primary btn-block" ng-click="objModal.db_keyword = 'transporter'" ng-disabled="submitLoader['transporter']">
+          <img ng-show="submitLoader['transporter']" src="styles/img/app/round-loader_1-w.gif" width="17px">
+          Add Transporter
+        </button>
+
+        <table border="0" ng-show="objModal.id" width="100%">
+          <tr>
+            <td width="80%">
+              <button type="submit" class="btn btn-primary btn-block" ng-click="objModal.db_keyword = 'transporter'" ng-disabled="submitLoader['transporter']">
+                <img ng-show="submitLoader['transporter']" src="styles/img/app/round-loader_1-w.gif" width="17px">
+                Update Transporter
+              </button>
+            </td>
+            <td width="20%"><button type="button" class="btn btn-danger btn-block" ng-disabled="submitLoader['transporter']" ng-click="objModal = {}">x</button></td>
+          </tr>
+        </table>
+
+      </div><!--End col-md-3-->
+    </div><!--End Row-->
+  </form>
+</div>
+
+
+
+

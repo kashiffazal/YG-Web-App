@@ -1,0 +1,206 @@
+<div>
+	<div class="report_settings_title"><i class="fa fa-bar-chart fs-20 m-r-5"></i> Report Customization</div>
+	<form class="report_settings" ng-submit="getReport()">
+		<table border="0" class="rowTable">
+			<tr>
+				<td>
+					<label>Type:</label>
+					<select class="form-control" ng-model="reportObj.type" 
+						ng-change="reportObj.type === 'Adjustment' ? getLotPOList('Lot') : 
+										(reportObj.type === 'Item' ? getItemTypeList() : '')
+									">
+						<option value="">-Select-</option>
+						<option>PO</option>
+						<option>SO</option>
+						<option>Item</option>
+						<option>Expenses</option>
+						<option>Adjustment</option>
+					</select>
+				</td>
+				<td>
+					<label>Status:</label>
+					<select class="form-control" ng-model="reportObj.status" ng-disabled="reportObj.type != 'PO' && reportObj.type != 'SO'">
+						<option value="">-Select-</option>
+						<option>All</option>
+						<option value="pending">Pending</option>
+						<option value="remain">Remaining</option>
+						<option value="received">Received</option>
+					</select>
+				</td>
+			</tr>
+		</table>
+		
+		<!--Expenses Fields-->
+		<span ng-show="reportObj.type == 'Expenses'">
+			<br/>
+			<table border="0" class="rowTable">
+				<tr>
+					<td>
+						<label>Expense Type:</label>
+						<select class="form-control" ng-model="reportObj.expenseType" ng-change="getLotPOList(reportObj.expenseType)" style="border-top: 1px solid #a3a3a3;">
+							<option value="">-Select-</option>
+							<option>Lot</option>
+							<option>PO</option>
+						</select>
+					</td>
+					<td>
+						<div ng-show="lotPolist_loader" class="m-t-20">
+							<img src="styles/img/app/round-loader_2.gif" width="12px">
+							<span class="c-grey fs-11"><i>&nbsp;&nbsp;Please wait...</i></span>
+						</div>
+						<span ng-show="!lotPolist_loader">
+							<label>{{reportObj.expenseType ? reportObj.expenseType : 'Lot / PO'}} Number:</label>
+							<select class="form-control" ng-disabled="lotPolist_loader || !lot_po_list" wb-select2 ng-model="reportObj.lotPONumberId">
+								<option value="">-Select-</option>
+								<option>All</option>
+								<option ng-repeat="data in lot_po_list" value="{{data.id}}=>{{data.value}}=>{{data.gd_id}}=>{{data.exactLot}}">{{data.value}}</option>
+							</select>
+						</span>
+					</td>
+				</tr>
+			</table>
+		</span>
+		<!--/End Expenses Fields-->
+
+		<!--Item Wise Fields-->
+		<div ng-show="itemTypeLoader" class="m-t-22 p-t-20 p-b-15 text-center" style="background: #f7f7f7;border: 1px solid #c8c8c8;border-radius: 3px;">
+			<img src="styles/img/app/round-loader_2.gif">
+			<br/><br/>
+			<span class="c-grey fs-14"><i>Please wait...</i></span>
+		</div>
+		<span ng-show="reportObj.type == 'Item' && !itemTypeLoader">
+			<br/>
+			<table border="0" class="w-full">
+				<tr>
+					<td>
+						<label>Select Item:</label>
+						<!-- ng-change="getVariety(reportObj.item_ref_id);reportObj.variery_ref_id = ''" -->
+						<select class="form-control" ng-model="reportObj.item_ref_id" ng-required="reportObj.type == 'Item'">
+							<option value="">-Select-</option>
+							<option value="all">All</option>
+							<option ng-repeat="item in item_type_list.item_list" value={{item.id}}>{{item.item_abbr}}</option>
+						</select>
+					</td>
+					<!--td>
+						<label>Variety:</label>
+						<select class="form-control" ng-model="reportObj.variery_ref_id" ng-required="reportObj.type == 'Item'">
+							<option value="">-Select-</option>
+							<option value="all">All</option>
+							<option ng-repeat="variety in variety_list" value={{variety.id}}>{{variety.title}}</option>
+						</select>
+					</td-->
+				</tr>
+			</table>
+			<br/>
+			<table border="0" class="rowTable">
+				<tr>
+					<td>
+						<label>Origin:</label>
+						<select class="form-control" ng-model="reportObj.origin_ref_id" ng-required="reportObj.type == 'Item'">
+							<option value="">-Select-</option>
+							<option value="all">All</option>
+							<option ng-repeat="origin in item_type_list.origin_list" value={{origin.id}}>{{origin.origin}}</option>
+						</select>
+					</td>
+					<td>
+						<label>Godown:</label>
+						<select class="form-control" ng-model="reportObj.godown_ref_id" ng-required="reportObj.type == 'Item'">
+							<option value="">-Select-</option>
+							<option value="all">All</option>
+							<option ng-repeat="godown in item_type_list.godown_list" value={{godown.id}}>{{godown.godown_name}}</option>
+						</select>
+					</td>
+				</tr>
+			</table>
+		</span>
+		<!--/End Item Wise Fields-->
+
+		<!--Adjectment Fields-->
+		<span ng-show="reportObj.type == 'Adjustment'">
+			<br/>
+			<table border="0" class="rowTable">
+				<tr>
+					<td>
+						<label>Action:</label>
+						<select class="form-control" ng-model="reportObj.adjustmentType" ng-required="reportObj.type == 'Adjustment'">
+							<option value="">-Select-</option>
+							<option value="all">All</option>
+							<option value="increment">Increment</option>
+							<option value="decrement">Decrement</option>
+						</select>
+					</td>
+					<td>
+						<div ng-show="lotPolist_loader" class="m-t-20">
+							<img src="styles/img/app/round-loader_2.gif" width="12px">
+							<span class="c-grey fs-11"><i>&nbsp;&nbsp;Please wait...</i></span>
+						</div>
+						<span ng-show="!lotPolist_loader">
+							<label>Lot Number:</label>
+							<select class="form-control" ng-disabled="lotPolist_loader || !lot_po_list" wb-select2 ng-model="reportObj.adjustmentLotNumber" ng-required="reportObj.type == 'Adjustment'">
+								<option value="">-Select-</option>
+								<option value="all">All</option>
+								<option ng-repeat="data in lot_po_list" value="{{data.exactLot}}">{{data.value}}</option>
+							</select>
+						</span>
+					</td>
+				</tr>
+			</table>
+		</span>
+		<!--/End Adjectment Fields-->
+
+
+
+
+
+		<br/>
+		<table border="0" class="rowTable" ng-hide="reportObj.type == 'Item'">
+			<tr>
+				<td>
+					<label>Date From:</label>
+					<input type="text" placeholder="Select a date from" class="form-control" smart-datepicker data-date-format="dd-mm-yy" ng-model="reportObj.dateFrom">
+				</td>
+				<td>
+					<label>Date To:</label>
+					<input type="text" placeholder="Select a date to" class="form-control" smart-datepicker data-date-format="dd-mm-yy" ng-model="reportObj.dateTo">
+				</td>
+			</tr>
+		</table>
+
+		<span ng-show="reportObj.type == 'Expenses' && reportObj.expenseType">
+			<br/>
+			<label class="p-b-10">Sort By:</label>
+			<span ng-init="reportObj.expenseSortBy = 'date'"></span>
+			<table border="0" class="rowTable">
+				<tr>
+					<td><label class="w-full hov-pointer"><input type="radio" class="radiobox" name="sortType" ng-model="reportObj.sort_by_po_lot" value="lot_or_po_number"><span>{{reportObj.expenseType}}</span></label></td>
+					<td><label class="w-full hov-pointer"><input type="radio" class="radiobox" name="sortType" ng-model="reportObj.sort_by_po_lot" value="date"><span>Date</span></label></td>
+				</tr>
+			</table>
+			<label><input type="checkbox" class="checkbox" ng-model="reportObj.reverce"><span class="fs-12">Sort data in descending order.</span></label>
+			<hr class="m-0 m-t-10"/>
+		</span>
+
+		<br/>
+		<label class="p-b-10">Export Type:</label>
+		<span ng-init="reportObj.exportFormat = 'PDF'"></span>
+		<table border="0" class="rowTable">
+			<tr>
+				<td><label class="w-full hov-pointer"><input type="radio" class="radiobox" name="format" ng-model="reportObj.exportFormat" value="PDF"><span>PDF</span></label></td>
+				<td><label class="w-full hov-pointer"><input type="radio" class="radiobox" name="format" ng-model="reportObj.exportFormat" value="Excel"><span>Excel</span></label></td>
+			</tr>
+		</table>
+		<span ng-show="reportObj.exportFormat == 'Excel'">
+			<hr class="m-t-7 m-b-7"/>
+			<span ng-init="reportObj.exportType = 'standart'"></span>
+			<table border="0" class="rowTable">
+				<tr>
+					<td><label class="w-full hov-pointer"><input type="radio" class="radiobox" name="type" ng-model="reportObj.exportType" value="standart"/> <span>Standard</span></label></td>
+					<td><label class="w-full hov-pointer"><input type="radio" class="radiobox" name="type" ng-model="reportObj.exportType" value="all"/> <span>All Data</span></label></td>
+				</tr>
+			</table>
+		</span>
+		<br/>
+		<button type="submit" class="btn btn-primary w-full" ng-disabled="itemTypeLoader"> Create / Export <i class="fa fa-angle-double-right"></i></button>
+
+	</form>
+</div>

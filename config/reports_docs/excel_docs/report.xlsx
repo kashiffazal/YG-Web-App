@@ -1,0 +1,31 @@
+
+	<html xmlns:x='urn:schemas-microsoft-com:office:excel'>
+	<html>
+	<head>
+		<title>Reporting</title>
+		<link href='http://localhost/myProjects/angular_js/yg-application/styles/css/reporting/reportStyles.css' rel='stylesheet' type='text/css'/>
+	    <!--[if gte mso 9]>
+	    <xml>
+	        <x:ExcelWorkbook>
+	            <x:ExcelWorksheets>
+	                <x:ExcelWorksheet>
+	                    <x:Name>Student Data</x:Name>
+	                    <x:WorksheetOptions>
+	                        <x:Print>
+	                            <x:ValidPrinterInfo/>
+	                        </x:Print>
+	                    </x:WorksheetOptions>
+	                </x:ExcelWorksheet>
+	            </x:ExcelWorksheets>
+	        </x:ExcelWorkbook>
+	    </xml>
+	    <![endif]-->
+	</head>
+	<body>
+
+		<!--Add Header in Excel Export not in PDF-->
+		<h1> Header </h1>
+
+			<h1>This is content</h1>
+	</body>
+	</html>

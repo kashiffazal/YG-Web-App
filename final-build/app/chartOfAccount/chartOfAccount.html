@@ -1,0 +1,81 @@
+<!-- MAIN CONTENT -->
+<div id="content">
+
+  <div class="row">
+	    <big-breadcrumbs items="['Chart of Accounts']" icon="cube" class="col-xs-12 col-sm-7 col-md-7 col-lg-4"></big-breadcrumbs>
+	</div><!--End Row-->
+	<hr class="mainHr"/>
+
+  <ul class="nav nav-tabs">
+      <li class="active"><a href="#item" data-toggle="tab"><i class="fa fa-cubes"></i> Item</a></li>
+      <li><a href="#variety" data-toggle="tab"><i class="fa fa-codepen"></i> Variety</a></li>
+      <li><a href="#origin" data-toggle="tab"><i class="fa fa-ship"></i> Origin</a></li>
+      <li><a href="#packing" data-toggle="tab"><i class="fa fa-cube"></i> Packing</a></li>
+      <li><a href="#seller" data-toggle="tab"><i class="fa fa-users"></i> Seller</a></li>
+      <li><a href="#buyer" data-toggle="tab"><i class="fa fa-shopping-cart"></i> Buyer</a></li>
+      <li><a href="#broker" data-toggle="tab"><i class="fa fa-suitcase"></i> Broker</a></li>
+      <li><a href="#transporter" data-toggle="tab"><i class="fa fa-truck"></i> Transporter</a></li>
+      <li><a href="#loader" data-toggle="tab"><i class="fa fa-arrow-circle-o-up"></i> Loader</a></li>
+      <li><a href="#godownName" data-toggle="tab"><i class="fa fa-industry"></i> Godown</a></li>
+      <li><a href="#expenses" data-toggle="tab"><i class="fa fa-money"></i> Expenses</a></li>
+  </ul><!--End nav-tabs-->
+  <br/>
+  <div class="tab-content padding-10">
+      <div class="tab-pane fade in active" id="item">
+        <div data-smart-include="app/chartOfAccount/partials/item/item.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['items']" data-smart-include="app/chartOfAccount/partials/item/item_table.tpl.html"></div>
+        <div ng-show="logLoader['items']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Item End-->
+      <div class="tab-pane fade" id="variety">
+        <div data-smart-include="app/chartOfAccount/partials/variety/variety.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['veriety']" data-smart-include="app/chartOfAccount/partials/variety/variety_table.tpl.html"></div>
+        <div ng-show="logLoader['veriety']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane variety End-->
+      <div class="tab-pane fade" id="origin">
+        <div data-smart-include="app/chartOfAccount/partials/origin/origin.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['origins']" data-smart-include="app/chartOfAccount/partials/origin/origin_table.tpl.html"></div>
+        <div ng-show="logLoader['origins']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Origin End-->
+      <div class="tab-pane fade" id="packing">
+        <div data-smart-include="app/chartOfAccount/partials/packing/packing.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['packing']" data-smart-include="app/chartOfAccount/partials/packing/packing_table.tpl.html"></div>
+        <div ng-show="logLoader['packing']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Packing End-->
+      <div class="tab-pane fade" id="seller">
+        <div data-smart-include="app/chartOfAccount/partials/seller/seller.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['seller']" data-smart-include="app/chartOfAccount/partials/seller/seller_table.tpl.html"></div>
+        <div ng-show="logLoader['seller']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Seller End-->
+      <div class="tab-pane fade" id="buyer">
+        <div data-smart-include="app/chartOfAccount/partials/buyer/buyer.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['buyer']" data-smart-include="app/chartOfAccount/partials/buyer/buyer_table.tpl.html"></div>
+        <div ng-show="logLoader['buyer']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Buyer End-->
+      <div class="tab-pane fade" id="broker">
+        <div data-smart-include="app/chartOfAccount/partials/broker/broker.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['broker']" data-smart-include="app/chartOfAccount/partials/broker/broker_table.tpl.html"></div>
+        <div ng-show="logLoader['broker']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Broker End-->
+      <div class="tab-pane fade" id="transporter">
+        <div data-smart-include="app/chartOfAccount/partials/transporter/transporter.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['transporter']" data-smart-include="app/chartOfAccount/partials/transporter/transporter_table.tpl.html"></div>
+        <div ng-show="logLoader['transporter']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Transporter End-->
+      <div class="tab-pane fade" id="loader">
+        <div data-smart-include="app/chartOfAccount/partials/loader/loader.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['loader']" data-smart-include="app/chartOfAccount/partials/loader/loader_table.tpl.html"></div>
+        <div ng-show="logLoader['loader']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Loader End-->
+      <div class="tab-pane fade" id="godownName">
+        <div data-smart-include="app/chartOfAccount/partials/godown/godown.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['godown']" data-smart-include="app/chartOfAccount/partials/godown/godown_table.tpl.html"></div>
+        <div ng-show="logLoader['godown']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Godown Name End-->
+      <div class="tab-pane fade" id="expenses">
+        <div data-smart-include="app/chartOfAccount/partials/expenses/expenses.tpl.html"></div><hr/>
+        <div ng-hide="logLoader['expenses']" data-smart-include="app/chartOfAccount/partials/expenses/expenses_table.tpl.html"></div>
+        <div ng-show="logLoader['expenses']" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane Expense Name End-->
+  </div>
+
+</div>

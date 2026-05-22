@@ -1,0 +1,97 @@
+<aside id="left-panel">
+
+    <!-- User info -->
+    <div login-info></div>
+    <!-- end user info -->
+
+    <nav class="mainNav">
+        <!-- NOTE: Notice the gaps after each icon usage <i></i>..
+        Please note that these links work a bit different than
+        traditional href="" links. See documentation for details.
+        -->
+
+        <ul data-smart-menu>
+
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="app.dashboard" title="Dashboard">
+                    <i class="fa fa-lg fa-fw fa-home"></i>
+                    <span class="menu-item-parent">{{getWord('Dashboard')}}</span>
+                    <span unread-messages-count class="badge pull-right inbox-badge"></span>
+                </a>
+            </li>
+
+            <li data-menu-collapse>
+                <a href="#" title="Purchase Order">
+                    <i class="fa fa-lg fa-fw fa-angle-double-down"></i>
+                    <span class="menu-item-parent">{{getWord('Purchase Order')}}</span>
+                </a>
+                <ul>
+                    <li data-ui-sref-active="active">
+                        <a data-ui-sref="app.purchaseOrder">{{getWord('Add Purchase Order')}}</a>
+                    </li>
+                    <li data-ui-sref-active="active">
+                        <a data-ui-sref="app.poList">{{getWord('PO List')}}</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li data-menu-collapse>
+                <a href="#" title="Sale Order">
+                    <i class="fa fa-lg fa-fw fa-angle-double-down"></i>
+                    <span class="menu-item-parent">{{getWord('Sale Order')}}</span>
+                </a>
+                <ul>
+                    <li data-ui-sref-active="active">
+                        <a data-ui-sref="app.saleOrder">{{getWord('Add Sale Order')}}</a>
+                    </li>
+                    <li data-ui-sref-active="active">
+                        <a data-ui-sref="app.soList">{{getWord('SO List')}}</a>
+                    </li>
+                </ul>
+            </li>
+
+
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="app.expenses" title="Expenses">
+                    <i class="fa fa-lg fa-fw fa-money"></i>
+                    <span class="menu-item-parent">{{getWord('Expenses')}}</span>
+                    <span unread-messages-count class="badge pull-right inbox-badge"></span>
+                </a>
+            </li>
+
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="app.chartOfAccount" title="Chart of Account">
+                    <i class="fa fa-lg fa-fw fa-list-alt"></i>
+                    <span class="menu-item-parent">{{getWord('Chart of Accounts')}}</span>
+                    <span unread-messages-count class="badge pull-right inbox-badge"></span>
+                </a>
+            </li>
+
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="app.inventoryAdjustment" title="Inventory Adjustment">
+                    <i class="fa fa-lg fa-fw fa-money"></i>
+                    <span class="menu-item-parent">{{getWord('Inventory Adjustment')}}</span>
+                    <span unread-messages-count class="badge pull-right inbox-badge"></span>
+                </a>
+            </li>
+
+            <li data-ui-sref-active="active">
+                <a data-ui-sref="app.reporting" title="Reporting">
+                    <i class="fa fa-lg fa-fw fa-table"></i>
+                    <span class="menu-item-parent">{{getWord('Reporting')}}</span>
+                </a>
+            </li>
+
+
+
+        </ul>
+
+        <!-- NOTE: This allows you to pull menu items from server -->
+        <!-- <ul data-smart-menu-items="/api/menu-items.json"></ul> -->
+    </nav>
+
+  <span class="minifyme" data-action="minifyMenu" minify-menu>
+    <i class="fa fa-arrow-circle-left hit"></i>
+  </span>
+
+</aside>

@@ -1,0 +1,202 @@
+
+	<html xmlns:x='urn:schemas-microsoft-com:office:excel'>
+	<html>
+		
+	<head>
+		<title>Reporting</title>
+		<link href='http://localhost/myProjects/angular_js/yg-application/styles/css/reporting/reportStyles.css' rel='stylesheet' type='text/css'/>
+		<!--[if gte mso 9]>
+		<xml>
+		    <x:ExcelWorkbook>
+		        <x:ExcelWorksheets>
+		            <x:ExcelWorksheet>
+		                <x:Name>Student Data</x:Name>
+		                <x:WorksheetOptions>
+		                    <x:Print>
+		                        <x:ValidPrinterInfo/>
+		                    </x:Print>
+		                </x:WorksheetOptions>
+		            </x:ExcelWorksheet>
+		        </x:ExcelWorksheets>
+		    </x:ExcelWorkbook>
+		</xml>
+		<![endif]-->
+	</head>
+		<body>
+		<!--Add Header in Excel Export not in PDF-->
+		
+		<div style="text-align: center;">
+			<h2 style="margin:5px">Zeeshan Enterprises</h2>
+			<h3 style="margin:5px">PO List</h3>
+			<p style="margin:5px;font-size:11px">
+				<b>Status</b> : All, <b>From : </b>01-01-1970 <b>To : </b>01-01-1970</p>
+
+			<table border="0" width="100%" class="logTableHeader" style="margin-bottom:-38px;">
+				<tr>
+					<td width="7%"><b>PO Number</b></td>
+					<td width="7%"><b>Date</b></td>
+					<td width="12%"><b>File Reference</b></td>
+					<td width="6%"><b>Item</b></td>
+					<td width="9%"><b>Variety</b></td>
+					<td width="7%"><b>Origin</b></td>
+					<td width="8%"><b>Packing</b></td>
+					<td width="12%"><b>Broker</b></td>
+					<td width="12%"><b>Buyer</b></td>
+					<td width="12%"><b>Seller</b></td>
+					<td width="7%"><b>Weight</b></td>
+				</tr>
+			</table>
+
+
+		</div>
+		
+	
+		<table border='1' width='100%' class='highlight_table'>
+			<tr>
+				<td width='7%'>PO-1</td>
+				<td width='7%'>14-02-2019</td>
+				<td width='12%'>Cont # PKT4545</td>
+				<td width='6%'>KCP</td>
+				<td width='9%'>80-90</td>
+				<td width='7%'>Australia</td>
+				<td width='8%'>100</td>
+				<td width='12%'>Rafay Cubix</td>
+				<td width='12%'>Shahzad Sattar-byer</td>
+				<td width='12%'>Kashif Fazal</td>
+				<td align='right' width='7%'>1,500</td>
+			</tr>			
+		
+					<tr class='highlight_row'>
+						<td colspan='4' align='right'><b>Received</b> &nbsp;&nbsp;</td>
+						<td>Date: 08-02-2019</td>
+						<td>Bags: 45</td>
+						<td>TR # TR34</td>
+						<td>-</td>
+						<td>GD: Landi Godown</td>
+						<td>Lot # LT457</td>
+						<td align='right'>(1,500)</td>
+					</tr>
+				
+			<tr>
+				<td width='7%'>PO-2</td>
+				<td width='7%'>06-02-2019</td>
+				<td width='12%'>Cont # YURT5445</td>
+				<td width='6%'>LTS</td>
+				<td width='9%'>white</td>
+				<td width='7%'>Russia</td>
+				<td width='8%'>25</td>
+				<td width='12%'>Rafay Cubix</td>
+				<td width='12%'>Yaseen Buyer</td>
+				<td width='12%'>Kashif Fazal</td>
+				<td align='right' width='7%'>1,200</td>
+			</tr>			
+		
+					<tr class='highlight_row'>
+						<td colspan='4' align='right'><b>Received</b> &nbsp;&nbsp;</td>
+						<td>Date: 07-02-2019</td>
+						<td>Bags: 45</td>
+						<td>TR # TR-45</td>
+						<td>-</td>
+						<td>GD: Madni Godown</td>
+						<td>Lot # LT476</td>
+						<td align='right'>(600)</td>
+					</tr>
+				
+					<tr class='highlight_row'>
+						<td colspan='4' align='right'><b>Received</b> &nbsp;&nbsp;</td>
+						<td>Date: 07-02-2019</td>
+						<td>Bags: 34</td>
+						<td>TR # 444</td>
+						<td>-</td>
+						<td>GD: Landi Godown</td>
+						<td>Lot # KY434</td>
+						<td align='right'>(400)</td>
+					</tr>
+				
+					<tr class='highlight_row'>
+						<td colspan='4' align='right'><b>Received</b> &nbsp;&nbsp;</td>
+						<td>Date: 07-02-2019</td>
+						<td>Bags: 34</td>
+						<td>TR # 3434</td>
+						<td>-</td>
+						<td>GD: Landi Godown</td>
+						<td>Lot # 3434345</td>
+						<td align='right'>(200)</td>
+					</tr>
+				
+			<tr>
+				<td width='7%'>PO-3</td>
+				<td width='7%'>12-02-2019</td>
+				<td width='12%'>Cont # RT6487</td>
+				<td width='6%'>LTS</td>
+				<td width='9%'>white</td>
+				<td width='7%'>Russia</td>
+				<td width='8%'>50</td>
+				<td width='12%'>Rafay Cubix</td>
+				<td width='12%'>Mohson Buyer-byer</td>
+				<td width='12%'>Kashif Fazal</td>
+				<td align='right' width='7%'>3,000</td>
+			</tr>			
+		
+					<tr class='highlight_row'>
+						<td colspan='4' align='right'><b>Received</b> &nbsp;&nbsp;</td>
+						<td>Date: 25-02-2019</td>
+						<td>Bags: 67</td>
+						<td>TR # iv76</td>
+						<td>SO Ref: 2</td>
+						<td>-</td>
+						<td>-</td>
+						<td align='right'>(2,000)</td>
+					</tr>
+				
+			<tr>
+				<td width='7%'>PO-4</td>
+				<td width='7%'>12-02-2019</td>
+				<td width='12%'>Cont # TR6547</td>
+				<td width='6%'>LTS</td>
+				<td width='9%'>white</td>
+				<td width='7%'>Russia</td>
+				<td width='8%'>100</td>
+				<td width='12%'>Rafay Cubix</td>
+				<td width='12%'>Mohson Buyer-byer</td>
+				<td width='12%'>Kashif Fazal</td>
+				<td align='right' width='7%'>1,000</td>
+			</tr>			
+		
+					<tr class='highlight_row'>
+						<td colspan='4' align='right'><b>Received</b> &nbsp;&nbsp;</td>
+						<td>Date: 15-02-2019</td>
+						<td>Bags: 67</td>
+						<td>TR # tr68</td>
+						<td>SO Ref: 4</td>
+						<td>-</td>
+						<td>-</td>
+						<td align='right'>(500)</td>
+					</tr>
+				
+			<tr>
+				<td width='7%'>PO-5</td>
+				<td width='7%'>09-02-2019</td>
+				<td width='12%'>Cont # 4587</td>
+				<td width='6%'>ECP</td>
+				<td width='9%'>Black</td>
+				<td width='7%'>Russia</td>
+				<td width='8%'>100</td>
+				<td width='12%'>Rafay Cubix</td>
+				<td width='12%'>Shahzad Sattar-byer</td>
+				<td width='12%'>Kashif Fazal</td>
+				<td align='right' width='7%'>200</td>
+			</tr>			
+		
+					<tr class='highlight_row'>
+						<td colspan='4' align='right'><b>Received</b> &nbsp;&nbsp;</td>
+						<td>Date: 14-02-2019</td>
+						<td>Bags: 57</td>
+						<td>TR # tr68</td>
+						<td>-</td>
+						<td>GD: Landi Godown</td>
+						<td>Lot # jg58</td>
+						<td align='right'>(200)</td>
+					</tr>
+				</table></body>
+	</html>

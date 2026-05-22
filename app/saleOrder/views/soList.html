@@ -1,0 +1,24 @@
+<!-- MAIN CONTENT -->
+<div id="content">
+
+  <div class="row">
+	    <big-breadcrumbs items="['Sale Order List']" icon="table" class="col-xs-12 col-sm-7 col-md-7 col-lg-4"></big-breadcrumbs>
+	</div><!--End Row-->
+	<hr class="mainHr"/>
+
+  <ul class="nav nav-tabs">
+      <li class="active"><a href="#so_remaining" data-toggle="tab"><i class="fa fa-fw fa-lg fa-exclamation-circle"></i> SO List (Remaining)</a></li>
+      <li><a href="#so_received" data-toggle="tab"><i class="fa fa-fw fa-lg fa-check-circle"></i> SO List (Received)</a></li>
+  </ul><!--End nav-tabs-->
+  <br/>
+  <div class="tab-content padding-10">
+      <div class="tab-pane fade in active" id="so_remaining">
+          <div ng-hide="logLoaderAuth" data-smart-include="app/saleOrder/views/partials_so_list/so_list_remaining.tpl.html"></div>
+          <div ng-show="logLoaderAuth" class="loader-r-1">Please wait...</div>
+      </div><!--tab-pane po_remaining End-->
+      <div class="tab-pane fade" id="so_received">
+          <div data-smart-include="app/saleOrder/views/partials_so_list/so_list_received.tpl.html"></div>
+      </div><!--tab-pane po_received End-->
+  </div>
+
+</div>

@@ -1,0 +1,71 @@
+<div>
+<!--======================= Filter and item per page ======================-->
+  <div class="row">
+    <div class="col-md-2 col-sm-4 col-xs-12">
+      <label for="search">Search:</label>
+      <input ng-model="searchData_buyer" id="search" class="form-control" placeholder="Filter data">
+    </div><!--End col-md-2-->
+    <div class="col-md-8 col-sm-4 col-xs-12"></div><!--End col-md-8-->
+    <div class="col-md-2 col-sm-4 col-xs-12" style="text-align:right">
+      <label for="search">Items per page:</label>
+      <input type="number" min="1" max="100" class="form-control" ng-model="pageSize['buyer']">
+    </div><!--End col-md-2-->
+  </div><!--End Row-->
+  <br/>
+  <!--==================== /End Filter and item per page ====================-->
+  <!--============================= Table Start =============================-->
+  <div id="no-more-tables" style="border:0px solid red;overflow-x: initial;">
+
+    <table class="table table-bordered table-striped table-condensed table-hover">
+      <thead>
+        <tr class="sortHeading">
+            <th width="5%"><div ng-click="sort('sr','buyer')">Sr <span ng-class="(sortType['buyer'] == 'sr' && sortReverse['buyer']) ? 'fa fa-sort-asc' : (sortType['buyer'] == 'sr' && !sortReverse['buyer']) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="19%"><div ng-click="sort('buyer_name','buyer')">Buyer Name<span ng-class="(sortType['buyer'] == 'buyer_name' && sortReverse['buyer']) ? 'fa fa-sort-desc' : (sortType['buyer'] == 'buyer_name' && !sortReverse['buyer']) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('buyer_abbr','buyer')">Buyer Abbr<span ng-class="(sortType['buyer'] == 'buyer_abbr' && sortReverse['buyer']) ? 'fa fa-sort-desc' : (sortType['buyer'] == 'buyer_abbr' && !sortReverse['buyer']) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="61%"><div ng-click="sort('buyer_desc','buyer')">Description<span ng-class="(sortType['buyer'] == 'buyer_desc' && sortReverse['buyer']) ? 'fa fa-sort-asc' : (sortType['buyer'] == 'buyer_desc' && !sortReverse['buyer']) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="5%">Action</th>
+        </tr>
+      </thead>
+      <tbody class="fadeInUp animated" ng-hide="filtered_buyer.length != 0"><tr><td colspan="7"><div class="noRecordFoundError">No Record Found</div></td></tr></tbody>
+      <tbody ng-show="filtered_buyer.length != 0">
+        <tr pagination-id="buyer" dir-paginate="data in filtered_buyer = (data['buyer'] | filter:searchData_buyer) | orderBy:sortType['buyer']:sortReverse['buyer'] | itemsPerPage: pageSize['buyer'] track by $index" current-page="currentPage['buyer']">
+            <td data-title="Sr">{{data.sr}}</td>
+            <td data-title="Buyer Name">{{data.buyer_name}}</td>
+            <td data-title="Buyer Abbr">{{data.buyer_abbr}}</td>
+            <td data-title="Description">
+              <span ng-show="data.buyer_desc">{{data.buyer_desc}}</span>
+              <span ng-hide="data.buyer_desc">-</span>
+            </td>
+            <td data-title="Action" class="text-center">
+              <button class="btn btn-primary btn-xs" ng-click="editData(data)"><i class="fa fa-edit"></i></button>
+            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div><!--End no-more-tables-->
+  <!--========================== /End Table Start ===========================-->
+  <!--========================== Pagination Area ===========================-->
+  <div class="row" style="margin-top: -10px;">
+    <div class="col-md-6 col-sm-6 col-xs-12 dataTables_info">
+      <span ng-show="filtered_buyer.length != 0">
+        <br/>Showing
+        <span ng-hide="searchData_buyer">{{(currentPage['buyer'] * pageSize['buyer']) - pageSize['buyer'] + 1}} to
+          <span>{{((currentPage['buyer'] * pageSize['buyer']) > filtered_buyer.length ? filtered_buyer.length : (currentPage['buyer'] * pageSize['buyer']))}}</span> from
+        </span>
+         {{filtered_buyer.length}} records
+        <span ng-show="searchData_buyer && filtered_buyer.length > pageSize['buyer']">in all pages </span>
+        <span ng-show="searchData_buyer">(filtered from {{data['buyer'].length}} total records)</span>
+        <br/><br/>
+      </span>
+    </div><!--End col-md-6-->
+    <div class="col-md-6 col-sm-6 col-xs-12" style="text-align:right">
+      <dir-pagination-controls pagination-id="buyer" boundary-links="true" on-page-change=""></dir-pagination-controls>
+    </div><!--End col-md-6-->
+  </div><!--End Row-->
+  <!--======================== /End Pagination Area ========================-->
+
+
+</div>
+
+
+

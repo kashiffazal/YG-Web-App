@@ -1,0 +1,301 @@
+CREATE TABLE users
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	name text,
+	username text,
+	password text,
+	role text,
+	role_title text,
+	status text,
+	type text,
+	deviceToken text,
+	createDate text,
+	createTime text,
+	createdBy text
+)
+
+CREATE TABLE purchase_order
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	broker_ref_id text,
+	buyer_ref_id text,
+	deliveryFrom_ref_id text,
+	delivety_qty text,
+	file_reference text,
+	item_ref_id text,
+	market_price text,
+	origin_ref_id text,
+	packing_ref_id text,
+	po_date text,
+	po_number text,
+	purchase_price text,
+	quantity text,
+	remarks text,
+	seller_ref_id text,
+	termDate text,
+	termDays text,
+	status text,
+	variety_ref_id text
+)
+
+CREATE TABLE purchase_order_receive
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	po_ref_id text,
+    po_receive_date text,
+    truck_number text,
+    number_of_bags text,
+    deliveryFrom_ref_id text,
+    weight text,
+    packing_ref_id text,
+    lot_number text,
+    lot_status text,
+    godown_ref_id text,
+    loader_ref_id text,
+    transporter_ref_id text,
+    so_ref_id text,
+    sor_ref_id text,
+    remarks text
+)
+
+CREATE TABLE sale_order
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	so_date text,
+	so_number text,
+	po_ref_id text,
+	lot_por_ref_id text,
+	lot_number text,
+	file_reference text,
+	godown_ref_id text,
+	variety_ref_id text,
+	buyer_ref_id text,
+	broker_ref_id text,
+	delivery_3rd_ref_id text,
+	packing_ref_id text,
+	quantity text,
+	selling_price text,
+	termDate text,
+	termDays text,			
+	remarks text,
+	deliveryFrom_ref_id text,
+	delivety_qty text,
+	deliveryFrom_ref_id_po text,
+	status text
+)
+
+CREATE TABLE sale_order_receive
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+    weight text,
+    so_ref_id text,
+    so_delivery_date text,
+    truck_number text,
+    number_of_bags text,
+    transporter_ref_id text,
+    loader_ref_id text,
+    remarks text,
+    po_ref_id text,
+    deliveryFrom_ref_id text
+)
+
+CREATE TABLE purchase_order_receive
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	po_ref_id text,
+    po_receive_date text,
+    truck_number text,
+    number_of_bags text,
+    deliveryFrom_ref_id text,
+    weight text,
+    packing_ref_id text,
+    lot_number text,
+    godown_ref_id text,
+    loader_ref_id text,
+    transporter_ref_id text,
+    so_number text,
+    remarks text
+)
+
+CREATE TABLE adjustment
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	lot_number text,
+	godown_ref_id text,
+	variety_ref_id text,
+	increment text,
+	decrement text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE items
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	item_name text,
+	item_abbr text,
+	item_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE origins
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	origin text,
+	origin_abbr text,
+	origin_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE variety
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	title text,
+	variety_abbr text,
+	variety_desc text,
+	insert_date text,
+	insert_time text,
+	item_ref_id text,
+	user_ref_id text
+)
+
+CREATE TABLE godown
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	godown_name text,
+	godown_abbr text,
+	godown_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE packing
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	title text,
+	packing_abbr text,
+	packing_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE seller
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	seller_name text,
+	seller_abbr text,
+	seller_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE buyer
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	buyer_name text,
+	buyer_abbr text,
+	buyer_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE broker
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	broker_name text,
+	broker_abbr text,
+	broker_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE transporter
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	transporter_name text,
+	transporter_abbr text,
+	transporter_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE loader
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	loader_name text,
+	loader_abbr text,
+	loader_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE expenses_list
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	title text,
+	exp_abbr text,
+	exp_desc text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE expenses
+( 	id INT AUTO_INCREMENT PRIMARY KEY,
+	date text,
+	amount text,
+	exp_ref_id text,
+	other_particular text,
+	description text,
+	lot_number text,
+	godown_ref_id text,
+	po_ref_id text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE ma_poform
+(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	po_receive_date text,
+	lot_number text,
+	truck_number text,
+	weight text,
+	item_ref_id text,
+	variety_ref_id text,
+	origin_ref_id text,
+	packing_ref_id text,
+	godown_ref_id text,
+	transporter_ref_id text,
+	loader_ref_id text,
+	status text,
+	approved_by text,
+	po_ref_id text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE ma_soform
+(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	so_delivery_date text,
+	lot_number_ref_id text,
+	weight text,
+	truck_number text,
+	status text,
+	approved_by text,
+	so_ref_id text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)
+
+CREATE TABLE ma_adjustment
+(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	lot_number_ref_id text,
+	increment text,
+	decrement text,
+	status text,
+	approved_by text,
+	adjustment_ref_id text,
+	insert_date text,
+	insert_time text,
+	user_ref_id text
+)

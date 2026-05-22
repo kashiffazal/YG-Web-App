@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-us" class="no-js">
+	<head>
+
+		<meta charset="utf-8">
+		<title>Godown Application</title>
+		<meta name="description" content="">
+		<meta name="author" content="">
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<!-- #CSS Links -->
+		<!-- Basic Styles -->
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/bootstrap.min.css">
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/font-awesome.min.css">
+
+		<!-- SmartAdmin Styles : Caution! DO NOT change the order -->
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/smartadmin-production-plugins.min.css">
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/smartadmin-production.min.css">
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/smartadmin-skins.min.css">
+
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/smartadmin-angular.css">
+
+		<!-- SmartAdmin RTL Support (Not using RTL? Disable the CSS below to save bandwidth) -->
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/smartadmin-rtl.min.css">
+
+		<!-- We recommend you use "your_style.css" to override SmartAdmin
+		specific styles this will also ensure you retrain your customization with each SmartAdmin update.
+		<link rel="stylesheet" type="text/css" media="screen" href="css/your_style.css"> -->
+
+		<!-- Demo purpose only: goes with demo.js, you can delete this css when designing your own WebApp -->
+		<!-- <link rel="stylesheet" type="text/css" media="screen" href="styles/css/demo.min.css"> -->
+
+		<!-- #FAVICONS -->
+		<link rel="shortcut icon" href="styles/img/app/favicon.png" type="image/x-icon">
+
+		<!-- #GOOGLE FONT -->
+	<!-- 	<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,300,400,700"> -->
+
+		<!-- #APP SCREEN / ICONS -->
+		<!-- Specifying a Webpage Icon for Web Clip
+		Ref: https://developer.apple.com/library/ios/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html -->
+		<link rel="apple-touch-icon" href="styles/img/splash/sptouch-icon-iphone.png">
+		<link rel="apple-touch-icon" sizes="76x76" href="styles/img/splash/touch-icon-ipad.png">
+		<link rel="apple-touch-icon" sizes="120x120" href="styles/img/splash/touch-icon-iphone-retina.png">
+		<link rel="apple-touch-icon" sizes="152x152" href="styles/img/splash/touch-icon-ipad-retina.png">
+
+		<!-- iOS web-app metas : hides Safari UI Components and Changes Status Bar Appearance -->
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+		<!-- Startup image for web apps -->
+		<link rel="apple-touch-startup-image" href="styles/img/splash/ipad-landscape.png" media="screen and (min-device-width: 481px) and (max-device-width: 1024px) and (orientation:landscape)">
+		<link rel="apple-touch-startup-image" href="styles/img/splash/ipad-portrait.png" media="screen and (min-device-width: 481px) and (max-device-width: 1024px) and (orientation:portrait)">
+		<link rel="apple-touch-startup-image" href="styles/img/splash/iphone.png" media="screen and (max-device-width: 320px)">
+
+		<!--Custom CSS-->
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/responsiveTable.css">
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/customStyles.css">
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/util.css">
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/login/login.css">
+		<link rel="stylesheet" type="text/css" media="screen" href="styles/css/custom_theme_styles.css">
+	
+		<!--Plugin CSS-->
+		<link rel="stylesheet" type="text/css" media="screen" href="smartadmin-plugin/select2/select2.min.css">	
+		<link rel="stylesheet" type="text/css" media="screen" href="smartadmin-plugin/select2/select2-custom.css">	
+
+	</head>
+	<!--
+
+	TABLE OF CONTENTS.
+
+	Use search to find needed section.
+
+	===================================================================
+
+	|  01. #CSS Links                |  all CSS links and file paths  |
+	|  02. #FAVICONS                 |  Favicon links and file paths  |
+	|  03. #GOOGLE FONT              |  Google font link              |
+	|  04. #APP SCREEN / ICONS       |  app icons, screen backdrops   |
+	|  05. #BODY                     |  body tag                      |
+	|  06. #HEADER                   |  header tag                    |
+
+	===================================================================
+
+	-->
+
+	<!-- #BODY -->
+	<!-- Possible Classes (to hardcode the classes you must disable the __ module)
+
+	* 'smart-style-{SKIN#}'
+	* 'smart-rtl'         - Switch theme mode to RTL
+	* 'menu-on-top'       - Switch to top navigation (no DOM change required)
+	* 'no-menu'           - Hides the menu completely
+	* 'hidden-menu'       - Hides the main menu but still accessable by hovering over left edge
+	* 'fixed-header'      - Fixes the header
+	* 'fixed-navigation'  - Fixes the main menu
+	* 'fixed-ribbon'      - Fixes breadcrumb
+	* 'fixed-page-footer' - Fixes footer
+	* 'container'         - boxed layout mode (non-responsive: will not work with fixed-navigation & fixed-ribbon)
+
+	Possible attributes
+
+	* 'data-smart-device-detect' - Detects if mobile or desktop, adds a class to body tag
+	* 'data-smart-fast-click'    - Mobile click events
+	* 'data-smart-layout'        - Mobile view event listener
+	* 'data-smart-page-title'    - Page title
+
+	-->
+
+	<body ng-controller="mainCtrl" data-smart-device-detect
+		data-smart-fast-click
+		data-smart-layout
+		data-smart-page-title="YG Application">
+
+		<!-- ui-view container -->
+		<div ng-show="login_success" data-ui-view="root" data-autoscroll="true"></div>
+
+		<div ng-if="!login_success">
+			<div class="container-login">
+    			<div class="wrap-login100">
+    				<form class="login100-form validate-form" ng-submit="loginApp(username,password);">
+
+              			<img src="styles/img/app/logo.png" class="m-0-auto dis-block p-b-40" alt="Logo"/>
+
+
+    					<div class="wrap-input100 validate-input" data-validate = "Enter username">
+    						<input class="input100 input-user" type="text" ng-model="username" ng-change="has_val('.input-user',username)">
+    						<span class="focus-input100" data-placeholder="Email"></span>
+    					</div>
+
+    					<div class="wrap-input100 validate-input" data-validate="Enter password">
+    						<span class="btn-show-pass" ng-click="showHidePassword();">
+    							<i class="fa {{passwordShowHide ? 'fa-eye' : 'fa-eye-slash'}}"></i>
+    						</span>
+    						<input class="input100 input-password" type="{{passwordShowHide ? 'password' : 'text'}}" ng-model="password" ng-change="has_val('.input-password',password)"/>
+    						<span class="focus-input100" data-placeholder="Password"></span>
+    					</div>
+
+    					<div class="container-login-form-btn">
+    						<div class="wrap-login100-form-btn">
+    							<div class="login100-form-bgbtn"></div>
+    							<button type="submit" class="login100-form-btn" ng-disabled="showLoginLoader">
+    								<!-- <span class="fs-12" ng-show="showLoginLoader">
+    									Please wait <img src="styles/img/app/round-loader_2-w.gif" class="m-l-10" style="width:15px">
+    								</span> -->
+    								<span ng-hide="showLoginLoader">Login</span>
+    								<span ng-show="showLoginLoader" ng-bind-html="showLoginLoader"></span>
+    							</button>
+  					     	</div>
+						</div>
+						<div class="branding">
+							<p>Powered by</p>
+							<a href="{{brandSite}}" target="_blank"><img src="styles/img/app/brand-logo.png" class="m-0-auto dis-block" alt="Logo"/></a>
+						</div>
+    				</form>
+    			</div>
+    		</div>
+		</div>
+
+		<!--[if lt IE 7]>
+			<p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+		<![endif]-->
+
+		<!--[if lt IE 9]>
+			<script src="plugin/es5-shim/es5-shim.js"></script>
+			<script src="plugin/json3/lib/json3.min.js"></script>
+		<![endif]-->
+
+		<!-- Use for production after building the project with grunt -->
+		<script src="build/vendor.js"></script>
+		<script src="build/app.js"></script>
+	</body>
+
+</html>

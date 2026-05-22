@@ -1,0 +1,24 @@
+<div id="content" class="bg-greay">
+
+	<br/>  
+	<section class="row">
+		<div class="col-md-3 col-sm-4 col-xs-12">
+			<div data-smart-include="app/reporting/partials/report_settings.tpl.html"></div>
+		</div><!--End col-md-3-->
+		<div class="col-md-9 col-sm-8 col-xs-12">
+
+			<div class="report_container" style="min-height:470px" id="scroll-style-2">
+                <!--When no Report Found-->
+                <div ng-show="shwoLoader || !viewPdf" style="background:#f7f7f7;text-align:center;padding: 196px 0px;">
+                    <h1 class="f-32"><strong><i class="fa fa-arrow-left"></i> Generate</strong> Reports</h1>
+                    <div ng-show="shwoLoader" style="text-align:center">Please wait...<br/><img ng-show="true" src="styles/img/app/h-loader.gif"></div>
+                    <div ng-show="errorMsg" style="text-align:center" class="requiredError">{{errorMsg}}</div>
+                </div>
+                <!--/End When no Report Found-->
+                <iframe id="style-1" ng-show="!shwoLoader && viewPdf" ng-src="{{viewPdf}}" class="iframe" frameBorder="0"></iframe>
+            </div><!--End report_container-->
+
+		</div><!--End col-md-9-->
+	</section><!--End Row-->
+
+</div><!--End container-->

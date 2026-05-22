@@ -1,0 +1,141 @@
+<div id="content">
+	<div class="row">
+	    <big-breadcrumbs items="['Expenses']" icon="table" class="col-xs-12 col-sm-7 col-md-7 col-lg-4"></big-breadcrumbs>
+	</div><!--End Row-->
+	<hr class="mainHr"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<div class="row">
+		<section class="col-md-4 col-sm-5 col-xs-12">
+        	<label><b>Lot / PO Number: <i class="fs-11">(Please select Lot / PO number)</i></b></label>
+			<table border="0" width="100%">
+				<tr>
+					<td width="30%">
+						<select class="form-control" ng-model="dtaType" ng-change="getLotPOList(dtaType)" style="border-top: 1px solid #a3a3a3;">
+							<option>Lot</option>
+							<option>PO</option>
+						</select>
+					</td>
+					<td width="70%" class="toggle_lot_po">
+						<select class="form-control" ng-disabled="lotPolist_loader" wb-select2 ng-model="lotPONumberId" ng-change="getExpList(lotPONumberId,dtaType)">
+							<option value="">-Select-</option>
+							<option ng-repeat="data in lot_po_list" value="{{data.id}}=>{{data.value}}=>{{data.gd_id}}=>{{data.exactLot}}">{{data.value}}</option>
+						</select>
+					</td>
+				</tr>
+			</table>
+		</section><!--End col-md-4-->
+		<section class="col-md-3 col-sm-2 col-xs-12">
+			<div ng-show="showLoader || lotPolist_loader" class="m-t-26 ml--20">
+				<img  src="styles/img/app/round-loader_1.gif" width="18px">
+				<span class="c-grey fs-11"><i>&nbsp;&nbsp;Please wait...</i></span>
+			</div>
+		</section><!--End col-md-4-->
+		<section class="col-md-5 col-sm-5 col-xs-12">
+			<br/>
+			<span ng-show="exp_List && lotPONumberId && !explist_loader">
+				<table border="0" align="right" width="100%" class="text-right m-t-5">
+					<tr>
+						<td width="50%" class="fs-16"><b>Total Amount:</b></td>
+						<td width="50%" class="fs-20">{{amountTotal | number}} &nbsp;&nbsp;</td>
+					</tr>
+				</table>
+			</span>
+		</section><!--End col-md-5-->
+	</div><!--End Row-->
+
+		<span ng-show="explist_loader">
+			<hr/>
+			<div class="text-center">
+				Please wait...<br/>
+				<img  src="styles/img/app/h-loader.gif"/>
+			</div>
+		</span>
+
+
+	<form ng-submit="submitExpenses(exp_List)" ng-show="exp_List && lotPONumberId && !explist_loader">
+		<br/>
+		<div class="row">
+			<section class="col-md-12 col-sm-12 col-xs-12">
+				<div ng-hide="explist_loader" id="no-more-tables">
+			        <table border="0" class="table table-striped table-condensed table-bordered table-hover fs-11">
+			            <thead class="thead">
+			                <tr>
+			                    <th width="20%">Date</th>
+			                    <th width="30%">Particular</th>
+			                    <th width="30%">Description</th>
+			                    <th width="20%">Amount</th>
+			                </tr>
+			            </thead>
+			            <tbody class="tbody">
+			                <tr ng-repeat="expList in exp_List">
+			                    <td data-title="Date">
+					                <div class="input-group">
+					                    
+
+										<input type="text" placeholder="Select a date" class="form-control" smart-datepicker data-date-format="dd-mm-yy" ng-model="expList.date" ng-required="expList.amount">
+
+					                    <span style="padding:0px 10px" class="input-group-addon"><i class="fa fa-calendar fs-12"></i></span>
+					                </div>
+			                    </td>
+			                    <td data-title="Particular" style="padding-top: 12px !important;">
+			                    	<span ng-hide="expList.otherField" class="fs-12">{{expList.title}}</span>
+			                    	<input type="text" ng-show="expList.otherField" class="form-control m-t--7" placeholder="Other expenses" ng-model="expList.title" ng-required="expList.amount">
+			                    </td>
+			                    <td data-title="Description">
+									<input type="text" class="form-control" placeholder="Description" ng-model="expList.description">
+			                    </td>
+			                    <td data-title="Amount">
+									<input type="text" class="form-control" placeholder="Amount" ng-model="expList.amount" awnum="" num-fract="2" num-thousand="true" ng-change="sumAmount(exp_List,'amount')">
+			                    </td>
+			                </tr>
+			            </tbody>	
+			        </table>
+			    </div>
+			</section>
+		</div><!--End Row-->
+		
+
+		<div class="row">
+			<div class="col-md-7 col-sm-6 col-xs-12"></div><!--End col-md-8-->
+			<div class="col-md-5 col-sm-6 col-xs-12">
+				<table border="0" align="right" width="100%" class="text-right">
+					<tr>
+						<td width="50%" class="fs-16"><b>Total Amount:</b></td>
+						<td width="50%" class="fs-20">{{amountTotal | number}} &nbsp;&nbsp;</td>
+					</tr>
+				</table>
+			</div><!--End col-md-4-->
+		</div><!--End Row-->
+		<br/>
+        <hr class="formHr"/>
+        <div style="text-align:right">
+			<span ng-show="submitLoader">Please wait...</span>
+			<button type="submit" class="btn btn-primary" ng-disabled="submitLoader || !lotPONumberId">
+				<img ng-show="submitLoader" src="styles/img/app/round-loader_1-w.gif" width="17px">
+				Submit
+			</button>
+		</div>
+	</form>
+
+	<br/>
+	<div ng-show="(!exp_List || !lotPONumberId) && !explist_loader" class="alert alert-info alert-block">
+        <h4 class="alert-heading">NO Record Found!</h4>
+        Please select Lot or PO number to all expenses list, if you already added expenses from here then you can update them from same list.
+    </div>
+
+
+
+</div><!--End container-->

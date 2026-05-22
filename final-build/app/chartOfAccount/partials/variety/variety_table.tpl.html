@@ -1,0 +1,73 @@
+<div>
+<!--======================= Filter and item per page ======================-->
+  <div class="row">
+    <div class="col-md-2 col-sm-4 col-xs-12">
+      <label for="search">Search:</label>
+      <input ng-model="searchData_variety" id="search" class="form-control" placeholder="Filter data">
+    </div><!--End col-md-2-->
+    <div class="col-md-8 col-sm-4 col-xs-12"></div><!--End col-md-8-->
+    <div class="col-md-2 col-sm-4 col-xs-12" style="text-align:right">
+      <label for="search">Items per page:</label>
+      <input type="number" min="1" max="100" class="form-control" ng-model="pageSize['variety']">
+    </div><!--End col-md-2-->
+  </div><!--End Row-->
+  <br/>
+  <!--==================== /End Filter and item per page ====================-->
+  <!--============================= Table Start =============================-->
+  <div id="no-more-tables" style="border:0px solid red;overflow-x: initial;">
+
+    <table class="table table-bordered table-striped table-condensed table-hover">
+      <thead>
+        <tr class="sortHeading">
+            <th width="5%"><div ng-click="sort('sr','variety')">Sr <span ng-class="(sortType['variety'] == 'sr' && sortReverse['variety']) ? 'fa fa-sort-asc' : (sortType['variety'] == 'sr' && !sortReverse['variety']) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('item_abbr','variety')">Item<span ng-class="(sortType['variety'] == 'item_abbr' && sortReverse['variety']) ? 'fa fa-sort-desc' : (sortType['variety'] == 'item_abbr' && !sortReverse['variety']) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('title','variety')">Title<span ng-class="(sortType['variety'] == 'title' && sortReverse['variety']) ? 'fa fa-sort-desc' : (sortType['variety'] == 'title' && !sortReverse['variety']) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('variety_abbr','variety')">Abbreviation<span ng-class="(sortType['variety'] == 'variety_abbr' && sortReverse['variety']) ? 'fa fa-sort-desc' : (sortType['variety'] == 'variety_abbr' && !sortReverse['variety']) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="60%"><div ng-click="sort('variety_desc','variety')">Description<span ng-class="(sortType['variety'] == 'variety_desc' && sortReverse['variety']) ? 'fa fa-sort-asc' : (sortType['variety'] == 'variety_desc' && !sortReverse['variety']) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="5%">Action</th>
+        </tr>
+      </thead>
+      <tbody class="fadeInUp animated" ng-hide="filtered_variety.length != 0"><tr><td colspan="7"><div class="noRecordFoundError">No Record Found</div></td></tr></tbody>
+      <tbody ng-show="filtered_variety.length != 0">
+        <tr pagination-id="variety" dir-paginate="data in filtered_variety = (data['variety'] | filter:searchData_variety) | orderBy:sortType['variety']:sortReverse['variety'] | itemsPerPage: pageSize['variety'] track by $index" current-page="currentPage['variety']">
+            <td data-title="Sr">{{data.sr}}</td>
+            <td data-title="Item">{{data.item_abbr}}</td>
+            <td data-title="Title">{{data.title}}</td>
+            <td data-title="Abbreviation">{{data.variety_abbr}}</td>
+            <td data-title="Description">
+              <span ng-show="data.variety_desc">{{data.variety_desc}}</span>
+              <span ng-hide="data.variety_desc">-</span>
+            </td>
+            <td data-title="Action class="text-center">
+              <button class="btn btn-primary btn-xs" ng-click="editData(data)"><i class="fa fa-edit"></i></button>
+            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div><!--End no-more-tables-->
+  <!--========================== /End Table Start ===========================-->
+  <!--========================== Pagination Area ===========================-->
+  <div class="row" style="margin-top: -10px;">
+    <div class="col-md-6 col-sm-6 col-xs-12 dataTables_info">
+      <span ng-show="filtered_variety.length != 0">
+        <br/>Showing
+        <span ng-hide="searchData_variety">{{(currentPage['variety'] * pageSize['variety']) - pageSize['variety'] + 1}} to
+          <span>{{((currentPage['variety'] * pageSize['variety']) > filtered_variety.length ? filtered_variety.length : (currentPage['variety'] * pageSize['variety']))}}</span> from
+        </span>
+         {{filtered_variety.length}} records
+        <span ng-show="searchData_variety && filtered_variety.length > pageSize['variety']">in all pages </span>
+        <span ng-show="searchData_variety">(filtered from {{data['variety'].length}} total records)</span>
+        <br/><br/>
+      </span>
+    </div><!--End col-md-6-->
+    <div class="col-md-6 col-sm-6 col-xs-12" style="text-align:right">
+      <dir-pagination-controls pagination-id="variety" boundary-links="true" on-page-change=""></dir-pagination-controls>
+    </div><!--End col-md-6-->
+  </div><!--End Row-->
+  <!--======================== /End Pagination Area ========================-->
+
+
+</div>
+
+
+

@@ -1,0 +1,14 @@
+hide edit button on modal after received - Done
+po and so Repeat issue - Done
+Lot could be same on One PO (Lot List) - Done
+Available weight: 1000 Font size - Done
+PO receive with SO, after remove local storage - Done
+SO WEight issue - Done
+Delivery From: repeat list issue - Done
+
+
+
+Delivery From qty match with
+SO List Remain Weight issue
+Add 3rd party field in SO - PO REceive Deliver to 3rd Party
+Receive PO / SO Packing

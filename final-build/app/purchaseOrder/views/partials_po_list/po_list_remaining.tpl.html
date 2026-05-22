@@ -1,0 +1,179 @@
+<div>
+  <!--======================= Filter and item per page ======================-->
+  <div class="row">
+    <div class="col-md-2 col-sm-4 col-xs-12">
+      <label for="search">Search:</label>
+      <input ng-model="searchData_po_rem" id="search" class="form-control" placeholder="Filter data">
+    </div><!--End col-md-2-->
+    <div class="col-md-8 col-sm-4 col-xs-12"></div><!--End col-md-8-->
+    <div class="col-md-2 col-sm-4 col-xs-12" style="text-align:right">
+      <label for="search">Items per page:</label>
+      <input type="number" min="1" max="100" class="form-control" ng-model="pageSize">
+    </div><!--End col-md-2-->
+  </div><!--End Row-->
+  <br/>
+  <!--==================== /End Filter and item per page ====================-->
+  <!--============================= Table Start =============================-->
+  <div id="no-more-tables" style="border:0px solid red;overflow-x: initial;">
+
+    <table class="table table-bordered table-striped table-condensed table-hover">
+      <thead>
+        <tr class="sortHeading">
+            <th width="10%"><div ng-click="sort('status')">Status <span ng-class="(sortType == 'status' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'status' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('po_date')">Date <span ng-class="(sortType == 'po_date' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'po_date' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="12%"><div ng-click="sort('po_number')">PO Number<span ng-class="(sortType == 'po_number' && sortReverse) ? 'fa fa-sort-desc' : (sortType == 'po_number' && !sortReverse) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="15%"><div ng-click="sort('file_reference')">File Reference<span ng-class="(sortType == 'file_reference' && sortReverse) ? 'fa fa-sort-desc' : (sortType == 'file_reference' && !sortReverse) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('item_abbr')">Item<span ng-class="(sortType == 'item_abbr' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'item_abbr' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('variety')">Variety<span ng-class="(sortType == 'variety' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'variety' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="10%"><div ng-click="sort('quantity')">Quantity<span ng-class="(sortType == 'quantity' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'quantity' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="28%"><div ng-click="sort('buyer')">Buyer<span ng-class="(sortType == 'buyer' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'buyer' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="5%">Action</th>
+        </tr>
+      </thead>
+      <tbody class="fadeInUp animated" ng-hide="filtered_re.length != 0"><tr><td colspan="9"><div class="noRecordFoundError">No Record Found</div></td></tr></tbody>
+      <tbody ng-show="filtered_re.length != 0" class="fs-12">
+        <tr pagination-id="po_rem" dir-paginate="data in filtered_re = (dataRemaining | filter:searchData_po_rem) | orderBy:sortType:sortReverse | itemsPerPage: pageSize track by $index" current-page="currentPage">
+            <td data-title="Status">
+              <span class="statusIcon" ng-show="data.status == 'received'"><i class="c-green fa fa-check-circle"></i></span>
+              <span class="statusIcon" ng-show="data.status == 'pending'"><i class="c-yellow fa fa-folder-open"></i></span>
+              <span class="statusIcon" ng-show="data.status == 'remain'"><i class="c-orange fa fa-exclamation-triangle"></i></span>
+            </td>
+            <td data-title="Date">{{data.po_date}}</td>
+            <td data-title="PO Number">{{data.po_number}}</td>
+            <td data-title="File Reference">{{data.file_reference}}</td>
+            <td data-title="Item">{{data.item_abbr}}</td>
+            <td data-title="Variety">{{data.variety}}</td>
+            <td data-title="Quantity">{{data.quantity}}</td>
+            <td data-title="Buyer">{{data.buyer}}</td>
+            <td data-title="Action">
+              <div class="btn-group dropdown ng-scope w-full" data-dropdown="" dropdown="" ng-hide="data.status == 'received'">
+                  <button class="btn btn-primary btn-xs w-full dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><span class="fa fa-tasks"></span> <span class="caret"></span></button>
+                  <ul class="dropdown-menu pull-right">
+                      <li><a href="" ng-click="getViewData(data,'po_remaining_modal');">View Details</a></li>
+                      <li><a href="#/purchaseOrder/{{data.id}}">Edit</a></li>
+                      <li><a ng-click="po_receive(data.id)" href="">PO Receive</a></li>
+                      <!-- <li class="divider"></li> -->
+                  </ul>
+              </div>
+              <button class="btn btn-success btn-xs w-full" ng-click="getViewData(data,'po_remaining_modal');" ng-show="data.status == 'received'"><i class="fa fa-eye"></i></button>
+            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div><!--End no-more-tables-->
+  <!--========================== /End Table Start ===========================-->
+  <!--========================== Pagination Area ===========================-->
+  <div class="row" style="margin-top: -10px;">
+    <div class="col-md-6 col-sm-6 col-xs-12 dataTables_info">
+      <span ng-show="filtered_re.length != 0">
+        <br/>Showing
+        <span ng-hide="searchData_po_rem">{{(currentPage * pageSize) - pageSize + 1}} to
+          <span>{{((currentPage * pageSize) > filtered_re.length ? filtered_re.length : (currentPage * pageSize))}}</span> from
+        </span>
+         {{filtered_re.length}} records
+        <span ng-show="searchData_po_rem && filtered_re.length > pageSize">in all pages </span>
+        <span ng-show="searchData_po_rem">({{filtered_re.length}} from {{dataRemaining.length}} total records)</span>
+        <br/><br/>
+      </span>
+    </div><!--End col-md-6-->
+    <div class="col-md-6 col-sm-6 col-xs-12" style="text-align:right">
+      <dir-pagination-controls pagination-id="po_rem" boundary-links="true" on-page-change=""></dir-pagination-controls>
+    </div><!--End col-md-6-->
+  </div><!--End Row-->
+  <!--======================== /End Pagination Area ========================-->
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="po_remaining_modal" role="dialog" aria-labelledby="videDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                        &times;
+                    </button>
+                    <h4 class="modal-title" id="videDetailModalLabel">View Details</h4>
+                </div>
+                <div class="modal-body">
+
+                  <h1>PO # {{singleData.po_number}}</h1>
+                  <hr/>
+
+                  <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Seller:</b><br/>{{singleData.seller}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Buyer:</b><br/>{{singleData.buyer}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Broker:</b><br/>{{singleData.broker}}</div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Date:</b><br/>{{singleData.po_date}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>File Reference:</b><br/>{{singleData.file_reference}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Item:</b><br/>{{singleData.item}}</div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Origin:</b><br/>{{singleData.origin}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Variety:</b><br/>{{singleData.variety}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Packing:</b><br/>{{singleData.packing}}</div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Quantity:</b><br/>{{singleData.quantity}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Purchase Price:</b><br/>{{singleData.purchase_price}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Market Price:</b><br/>{{singleData.market_price}}</div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Term in Days:</b><br/>{{singleData.termDays}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Term Date:</b><br/>{{singleData.termDate}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"></div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row" ng-show="singleData.deliveryFrom_ref_id">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Delivery From:</b><br/>
+                      <span ng-repeat="df in singleData.deliveryFrom_ref_id.split(',') track by $index">
+                        {{singleData.deliveryFrom.split(',')[$index]}}<br/>
+                      </span>
+                    </div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Quantity:</b><br/>
+                      <span ng-repeat="df in singleData.deliveryFrom_ref_id.split(',') track by $index">
+                        {{singleData.delivety_qty.split(',')[$index]}}<br/>
+                      </span>
+                    </div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"></div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row"><div class="col-md-12 col-sm-12 col-xs-12"><b>Remarks:</b><br/>{{singleData.remarks}}</div></div><!--End Row-->
+
+                </div>
+                <div class="modal-footer">
+                    <a ng-click="editData('po_remaining_modal','purchaseOrder/'+singleData.id)" href="" ng-show="singleData.status != 'received'" class="btn btn-primary" >Edit</a>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+
+
+
+
+    <!--button type="button" ng-click="openModalRelation('md','myModal')" class="btn" data-toggle="modal" style="width:100%;padding-left: 4px;font-size:12px">Set Profile Picture</button-->
+    <!-- modal for Image Upload-->
+    <!--script type="text/ng-template" id="myModal">
+      <div class="modal-header">
+          <button type="button" class="close" ng-click="close()" aria-hidden="true">×</button>
+          <h4 class="modal-title">Demo modal</h4>
+      </div>
+      <div class="modal-body"><h1>Demo</h1></div>
+      <div class="modal-footer"><button class="btn btn-warning" ng-click="close()">Close</button></div>
+    </script-->
+    <!-- /End modal for Image Upload-->
+
+
+
+
+
+
+
+
+</div>

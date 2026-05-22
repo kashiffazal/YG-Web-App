@@ -1,0 +1,79 @@
+<div class="ajax-dropdown" ng-controller="ActivitiesCtrl as activitiesDropdown">
+   <div class="ajax-notifications custom-scroll" ng-switch="activeTab">
+   
+         
+         <ul class="notification-body">
+               <li ng-show="firebaseCounttotal.length === 0" class="noRecordFound">
+                  No record found
+               </li>
+               <li ng-show="firebaseCounttotal.length !== 0" ng-repeat="(rootKey , rootData) in firebaseData">
+                  <div ng-repeat="(mainKey , mainData) in rootData">
+                     
+                     <div ng-repeat="(dataKey , data) in mainData" ng-if="data.so_number">
+                        <div ng-class="data.seen ? 'seen notificationContainer' : 'notificationContainer'">
+                           <a href="javascript:void(0);" ng-click="(data.po_ref_id ? seenNotification('po/'+mainKey+'/'+dataKey,'po',data) : seenNotification('so/'+mainKey+'/'+dataKey,'so',data))" class="link">
+                              <i class="fa fa-arrow-circle-o-up air air-top-left fs-38"></i>
+                              <span class="container">
+                                 <span ng-init="getFirebaseObjCount(data.seen)"></span>
+                                 <span class="title">SO # {{data.so_number}}</span>
+                                 <time>{{data.insert_date}}, {{data.insert_time}}</time>
+                                 <!-- <span class="subject">{{data.po_number}}</span> -->
+                                 <span class="msg-body">SO has been delivered by {{data.user_name}}</span>
+                              </span>
+                           </a>
+                        </div>
+                     </div>
+
+                     <div ng-repeat="(dataKey , data) in mainData" ng-if="data.po_number && !data.po_ref_id && !data.ex">
+                        <div ng-class="data.seen ? 'seen notificationContainer' : 'notificationContainer'">
+                           <a href="javascript:void(0);" ng-click="seenNotification('po/'+mainKey+'/'+dataKey,'po',data)" class="link">
+                              <i class="fa fa-arrow-circle-o-down air air-top-left fs-38"></i>
+                              <span class="container">
+                                 <span ng-init="getFirebaseObjCount(data.seen)"></span>
+                                 <span class="title">PO # {{data.po_number}}</span>
+                                 <time>{{data.insert_date}}, {{data.insert_time}}</time>
+                                 <!-- <span class="subject">{{data.po_number}}</span> -->
+                                 <span class="msg-body">PO has been received by {{data.user_name}}</span>
+                              </span>
+                           </a>
+                        </div>
+                     </div>
+
+                     <div ng-repeat="(dataKey , data) in mainData" ng-if="data.ex">
+                        <div ng-class="data.seen ? 'seen notificationContainer' : 'notificationContainer'">
+                           <a href="javascript:void(0);" ng-click="seenNotification('exp/'+mainKey+'/'+dataKey,'exp',data)" class="link">
+                              <i class="fa fa-dollar air m-l-5 m-t-5 air-top-left fs-38"></i>
+                              <span class="container">
+                                 <span ng-init="getFirebaseObjCount(data.seen)"></span>
+                                 <span class="title">{{data.dataType}} # {{data.dataType == 'Lot' ? data.lot_number.split('=>')[1] : data.po_number.split('=>')[1]}}</span>
+                                 <time>{{data.insert_date}}, {{data.insert_time}}</time>
+                                 <span class="msg-body">Expenses has been added by {{data.user_name}}</span>
+                              </span>
+                           </a>
+                        </div>
+                     </div>
+
+                     <div ng-repeat="(dataKey , data) in mainData" ng-if="data.ad">
+                        <div ng-class="data.seen ? 'seen notificationContainer' : 'notificationContainer'">
+                           <a href="javascript:void(0);" ng-click="seenNotification('ad/'+mainKey+'/'+dataKey,'ad',data)" class="link">
+                              <i class="fa fa-exchange air air-top-left fs-32"></i>
+                              <span class="container">
+                                 <span ng-init="getFirebaseObjCount(data.seen)"></span>
+                                 <span class="title">Adjustment | {{ (data.increment ? '(+'+data.increment+'kg)' : '(-'+data.decrement+'kg)') }}</span>
+                                 <time>{{data.insert_date}}, {{data.insert_time}}</time>
+                                 <!-- <span class="subject">{{data.po_number}}</span> -->
+                                 <span class="msg-body">Lot # {{data.lot_number}} has been {{ (data.increment ? 'increase' : 'decrease') }} by {{data.user_name}}</span>
+                              </span>
+                           </a>
+                        </div>
+                     </div>
+
+                  </div>
+               </li>
+            </ul>
+
+
+
+   </div>
+   <!-- <span><a href="#">See all pending notifications</a></span> -->
+</div>

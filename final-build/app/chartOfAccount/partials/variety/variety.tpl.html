@@ -1,0 +1,49 @@
+<div ng-class="objModal.id ? 'alert alert-warning fade in editShowFront' : ''">
+  <form ng-submit="addData(objModal)">
+    <div class="row">
+      <div class="col-md-2 col-sm-6 col-xs-12">
+        <label>Item*</label>
+        <select ng-model="objModal.item_ref_id" wb-select2 required >
+          <option value="">-Select-</option>
+          <option ng-repeat="item in variiety_item" value="{{item.id}}">{{item.item_abbr}}</option>
+        </select>
+      </div><!--End col-md-2-->
+      <div class="col-md-2 col-sm-6 col-xs-12">
+        <label>Title*</label>
+        <input type="text" class="form-control" ng-model="objModal.title" placeholder="e.g. 60-62" required/>
+      </div><!--End col-md-2-->
+      <div class="col-md-2 col-sm-6 col-xs-12">
+        <label>Abbreviation*</label>
+        <input type="text" class="form-control" ng-model="objModal.variety_abbr"placeholder="e.g. 60/62" required/>
+      </div><!--End col-md-2-->
+      <div class="col-md-4 col-sm-12 col-xs-12">
+        <label>Description <span style="font-size:10px">(Optional)</span></label>
+        <input type="text" class="form-control" ng-model="objModal.variety_desc" placeholder="Type description" />
+      </div><!--End col-md-6-->
+      <div class="col-md-2 col-sm-6 col-xs-12">
+        <label class="visible-h">.</label>
+        <button ng-hide="objModal.id" type="submit" class="btn btn-primary btn-block" ng-click="objModal.db_keyword = 'variety'" ng-disabled="submitLoader['variety']">
+          <img ng-show="submitLoader['variety']" src="styles/img/app/round-loader_1-w.gif" width="17px">
+          Add Variety
+        </button>
+
+        <table border="0" ng-show="objModal.id" width="100%">
+          <tr>
+            <td width="80%">
+              <button type="submit" class="btn btn-primary btn-block" ng-click="objModal.db_keyword = 'variety'" ng-disabled="submitLoader['variety']">
+                <img ng-show="submitLoader['variety']" src="styles/img/app/round-loader_1-w.gif" width="17px">
+                Update Variety
+              </button>
+            </td>
+            <td width="20%"><button type="button" class="btn btn-danger btn-block" ng-disabled="submitLoader['variety']"ng-click="objModal = {};objModal.item_ref_id = '-'">x</button></td>
+          </tr>
+        </table>
+
+      </div><!--End col-md-3-->
+    </div><!--End Row-->
+  </form>
+</div>
+
+
+
+

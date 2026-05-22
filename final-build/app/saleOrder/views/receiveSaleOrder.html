@@ -1,0 +1,182 @@
+<div id="content">
+	<div class="row">
+		<big-breadcrumbs ng-hide="id" items="['Deliver Sale Order']" icon="table"
+			class="col-xs-12 col-sm-7 col-md-7 col-lg-4"></big-breadcrumbs>
+		<big-breadcrumbs ng-show="id" items="['Deliver Sale Order','Edit']" icon="table"
+			class="col-xs-12 col-sm-7 col-md-7 col-lg-4"></big-breadcrumbs>
+	</div>
+	<!--End Row-->
+	<hr class="mainHr" />
+
+
+
+
+
+	<div ng-show="showLoader" class="loader-r-2">Loading Form, Please wait...</div>
+	<div ng-hide="showLoader">
+		<div class="row">
+			<div class="col-md-6 col-sm-6 col-xs-12">
+				<form class="custom-container" ng-submit="submitForm(objModal)">
+					<div class="row">
+						<section class="col-md-4 col-sm-12 col-xs-12">
+							<label>Delivery Date:</label>
+							<div class="input-group">
+								<input type="text" name="mydate" placeholder="Select a date"
+									class="form-control datepicker" data-date-format="dd-mm-yy"
+									ng-model="objModal.so_delivery_date" required>
+								<span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+							</div>
+						</section>
+						<section class="col-md-4 col-sm-12 col-xs-12">
+							<label>Truck No:</label>
+							<input type="text" class="form-control" placeholder="Truck No"
+								ng-model="objModal.truck_number">
+						</section>
+						<section class="col-md-4 col-sm-12 col-xs-12">
+							<label>No of Bags:</label>
+							<input type="text" class="form-control" placeholder="No of bags"
+								ng-model="objModal.number_of_bags" onkeypress='return isNumberDot(event)' required>
+						</section>
+					</div>
+					<!--End Row-->
+					<br />
+					<div class="row">
+						<section class="col-md-4 col-sm-12 col-xs-12">
+							<label>Deliver From:</label>
+							<select ng-model="deliveryIndex" wb-select2-mod required
+								ng-change="setDeliveryFrom(deliveryIndex)" ng-disabled="deliveryFrom.length == 0">
+								<option value="">-Select-</option>
+								<option ng-repeat="delivery in deliveryFrom" value="{{$index}}">{{delivery.name}}
+								</option>
+							</select>
+						</section>
+						<section class="col-md-4 col-sm-12 col-xs-12">
+							<label>Weight (kg):</label>
+							<input type="text" class="form-control" placeholder="Weight" ng-model="objModal.weight"
+								ng-readonly="deliveryFrom.length != 0"
+								ng-change="checkAmount(objModal.weight,avail_weight)" required>
+							<span class="availWeight" ng-show="avail_weight">AW: {{avail_weight}}kg</span>
+						</section>
+						<section class="col-md-4 col-sm-12 col-xs-12">
+							<label>Transporter:</label>
+							<select class="form-control" ng-model="objModal.transporter_ref_id" wb-select2 required
+								ng-disabled="objModal.so_number">
+								<option value="">-Select-</option>
+								<option ng-repeat="transporter in listData.transporter" value="{{transporter.id}}">
+									{{transporter.transporter_name}}</option>
+							</select>
+						</section>
+					</div>
+					<!--End Row-->
+					<br />
+					<div class="row">
+						<section class="col-md-4 col-sm-12 col-xs-12">
+							<label>Loader:</label>
+							<select class="form-control" ng-model="objModal.loader_ref_id" wb-select2 required
+								ng-disabled="objModal.so_number">
+								<option value="">-Select-</option>
+								<option ng-repeat="loader in listData.loader" value="{{loader.id}}">
+									{{loader.loader_name}}</option>
+							</select>
+						</section>
+						<section class="col-md-8 col-sm-12 col-xs-12">
+							<label>Remarks:</label>
+							<input type="text" class="form-control" placeholder="Remarks" ng-model="objModal.remarks">
+						</section>
+					</div>
+					<!--End Row-->
+					<br />
+					<hr class="formHr" />
+					<div style="text-align:right">
+						<span ng-show="submitLoader">Please wait...</span>
+						<b
+							style="font-size: 12px;color: red;">{{(deliveredWeight > objModal.weight ? 'Delivered Weight : '+deliveredWeight : deliveredWeight > avail_weight ? 'Delivered Weight : '+deliveredWeight : '')}}</b>
+						<button type="submit" class="btn btn-primary" ng-disabled="submitLoader || disableBtn">
+							<img ng-show="submitLoader" src="styles/img/app/round-loader_1-w.gif" width="17px">
+							<span ng-hide="id">Submit</span>
+							<span ng-show="id">Update</span>
+						</button>
+					</div>
+				</form>
+			</div>
+			<!--End col-md-6-->
+			<div class="col-md-6 col-sm-6 col-xs-12">
+				<div class="poDdetailBox">
+					<h3 class="m-t-0">SO # {{soDetailModal.so_number}}</h3>
+					<div class="row">
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Date:</b><br />{{soDetailModal.so_date}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Buyer:</b><br />{{soDetailModal.buyer}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Broker:</b><br />{{soDetailModal.broker}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-12"><b>Lot Number:</b><br />{{soDetailModal.lot_number}}
+						</div>
+						<!--End col-md-3-->
+					</div>
+					<!--End Row-->
+					<br />
+					<div class="row">
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>File
+								Reference:</b><br />{{soDetailModal.file_reference}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Item:</b><br />{{soDetailModal.item}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Origin:</b><br />{{soDetailModal.origin}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Variety:</b><br />{{soDetailModal.variety}}</div>
+						<!--End col-md-3-->
+					</div>
+					<!--End Row-->
+					<br />
+					<div class="row">
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Packing:</b><br />{{soDetailModal.packing}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Quantity:</b><br />{{soDetailModal.quantity}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Selling
+								Price:</b><br />{{soDetailModal.selling_price}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b></b><br /></div>
+						<!--End col-md-3-->
+					</div>
+					<!--End Row-->
+					<br />
+					<div class="row">
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Term in Days:</b><br />{{soDetailModal.termDays}}
+						</div>
+						<!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Term Date:</b><br />{{soDetailModal.termDate}}</div>
+						<!--End col-md-3-->
+						<div class="col-md-6 col-sm-6 col-xs-6"><b>Delivery From:</b><br />
+						
+							<table border="0" width="100%">
+								<tr ng-repeat="df in soDetailModal.deliveryFrom_ref_id.split(',') track by $index">
+									<td width="60%">{{soDetailModal.deliveryFrom.split(',')[$index]}}</td>
+									<td width="40%">{{soDetailModal.delivety_qty.split(',')[$index]}}</td>
+								</tr>
+							</table>
+						</div>
+						<!--End col-md-6-->
+					</div>
+					<!--End Row-->
+					<br />
+					<div class="row">
+						<div class="col-md-12 col-sm-12 col-xs-12"><b>Remarks:</b><br />{{soDetailModal.remarks}}</div>
+					</div>
+					<!--End Row-->
+				</div>
+				<!--End poDdetailBox class-->
+			</div>
+			<!--End col-md-8-->
+		</div>
+		<!--End Row-->
+
+
+
+
+
+	</div>
+
+</div>
+<!--End container-->

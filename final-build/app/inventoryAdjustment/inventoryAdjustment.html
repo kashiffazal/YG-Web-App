@@ -1,0 +1,128 @@
+<div id="content">
+	<div class="row">
+	    <big-breadcrumbs items="['Inventory Adjustment']" icon="table" class="col-xs-12 col-sm-7 col-md-7 col-lg-4"></big-breadcrumbs>
+	</div><!--End Row-->
+	<hr class="mainHr"/>
+
+
+
+	<form class="row" ng-submit="submitAdjustment(adjustObj);">
+		<div class="col-md-2 col-sm-2 co-xs-12">
+      <label class="dis-block">Lot Number
+        <span ng-show="showLoader || lotlist_loader" class="dis-inline-block float-r">
+          <span class="c-grey fs-11"><i>&nbsp;&nbsp;Please wait...</i></span>
+          <img  src="styles/img/app/round-loader_1.gif" width="12px">
+        </span>
+      </label>
+			<select class="form-control" wb-select2 ng-model="adjustObj.lot_number" ng-change="getLot_variery(adjustObj.lot_number)" ng-disabled="lotlist_loader" required>
+				<option value="">-Select-</option>
+				<option ng-repeat="data in lot_list" value="{{data.id}}=>{{data.value}}=>{{data.gd_id}}=>{{data.exactLot}}=>{{$index}}">{{data.value}}</option>
+			</select>
+		</div><!--End col-md-2-->
+    <div class="col-md-2 col-sttm-2 co-xs-12">
+      <label>Variety</label>
+      <select class="form-control" ng-model="adjustObj.variety_ref_id" wb-select2 ng-disabled="lotlist_loader || !adjustObj.lot_number" required>
+        <option value="">-Select-</option>
+        <option ng-repeat="variety in varietyList" value="{{variety.id}}">{{variety.title}}</option>
+      </select>
+    </div><!--End col-md-2-->
+		<div class="col-md-3 col-sm-3 co-xs-12">
+			<label>Increment (+)</label>
+			<input type="text" class="form-control" ng-model="adjustObj.increment" ng-change="adjustObj.decrement = ''" ng-disabled="adjustObj.decrement || lotlist_loader" placeholder="Weight increment" onkeypress='return isNumber(event)' required/>
+		</div><!--End col-md-2-->
+		<div class="col-md-3 col-sm-3 co-xs-12">
+			<label>Decrement (-)</label>
+			<input type="text" class="form-control" ng-model="adjustObj.decrement" ng-change="adjustObj.increment = ''" ng-disabled="adjustObj.increment || lotlist_loader" placeholder="Weight decrement" onkeypress='return isNumber(event)' required/>
+		</div><!--End col-md-2-->
+		<div class="col-md-2 col-sm-2 co-xs-12">
+			<label>.</label>
+			<button type="submit" class="btn btn-primary w-full" ng-disabled="submitLoader || lotlist_loader">
+				<img ng-show="submitLoader" src="styles/img/app/round-loader_1-w.gif" width="17px">
+				Set Adjustment
+			</button>
+		</div><!--End col-md-2-->
+	</form><!--End Row-->
+
+
+	<hr/>
+
+  <div ng-show="dataLoader" class="loader-r-1">Please wait...</div>
+
+  <span ng-hide="dataLoader">
+
+    <!--======================= Filter and item per page ======================-->
+    <div class="row">
+      <div class="col-md-2 col-sm-4 col-xs-12">
+        <label for="search">Search:</label>
+        <input ng-model="searchData_po_rec" id="search" class="form-control" placeholder="Filter data">
+      </div><!--End col-md-2-->
+      <div class="col-md-8 col-sm-4 col-xs-12">
+
+        <div class="text-center" ng-show="innerLoader">
+          <span class="c-grey"><i>&nbsp;&nbsp;Please wait...</i></span><br/>
+          <img  src="styles/img/app/h-loader.gif">
+        </div>
+
+      </div><!--End col-md-8-->
+      <div class="col-md-2 col-sm-4 col-xs-12" style="text-align:right">
+        <label for="search">Items per page:</label>
+        <input type="number" min="1" max="100" class="form-control" ng-model="pageSize">
+      </div><!--End col-md-2-->
+    </div><!--End Row-->
+    <br/>
+    <!--==================== /End Filter and item per page ====================-->
+    <!--============================= Table Start =============================-->
+    <div id="no-more-tables" style="border:0px solid red;overflow-x: initial;">
+      <table class="table table-bordered table-striped table-condensed table-hover">
+        <thead>
+          <tr class="sortHeading">
+              <th width="5%"><div ng-click="sort('sr')">Sr<span ng-class="(sortType == 'sr' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'sr' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+              <th width="19%"><div ng-click="sort('lot_number')">Lot Number<span ng-class="(sortType == 'lot_number' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'lot_number' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+              <th width="12%"><div ng-click="sort('variety')">Variety<span ng-class="(sortType == 'variety' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'variety' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+              <th width="10%"><div ng-click="sort('increment')">Increment<span ng-class="(sortType == 'increment' && sortReverse) ? 'fa fa-sort-desc' : (sortType == 'increment' && !sortReverse) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+              <th width="10%"><div ng-click="sort('decrement')">Decrement<span ng-class="(sortType == 'decrement' && sortReverse) ? 'fa fa-sort-desc' : (sortType == 'decrement' && !sortReverse) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+              <th width="12%"><div ng-click="sort('insert_date')">Date<span ng-class="(sortType == 'insert_date' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'insert_date' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+              <th width="12%"><div ng-click="sort('insert_time')">Time<span ng-class="(sortType == 'insert_time' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'insert_time' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+              <th width="20%"><div ng-click="sort('inserted_by')">Inserted By<span ng-class="(sortType == 'inserted_by' && sortReverse) ? 'fa fa-sort-asc' : (sortType == 'inserted_by' && !sortReverse) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+          </tr>
+        </thead>
+        <tbody class="fadeInUp animated" ng-hide="filtered_rec.length != 0"><tr><td colspan="9"><div class="noRecordFoundError">No Record Found</div></td></tr></tbody>
+        <tbody ng-show="filtered_rec.length != 0" class="fs-12">
+          <tr pagination-id="po_rec" dir-paginate="data in filtered_rec = (adjustmentData | filter:searchData_po_rec) | orderBy:sortType:sortReverse | itemsPerPage: pageSize track by $index" current-page="currentPage">
+              <td data-title="Sr">{{data.sr}}</td>
+              <td data-title="Lot Number">{{data.lot_number}}</td>
+              <td data-title="Variety">{{data.variety}}</td>
+              <td data-title="Increment" ng-class="data.increment ? 'increment' : ''">{{(data.increment ? data.increment : '-')}}</td>
+              <td data-title="Decrement" ng-class="data.decrement ? 'decrement' : ''">{{(data.decrement ? data.decrement : '-')}}</td>
+              <td data-title="Date">{{data.insert_date}}</td>
+              <td data-title="Time">{{data.insert_time}}</td>
+              <td data-title="Inserted By">{{data.inserted_by}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div><!--End no-more-tables-->
+    <!--========================== /End Table Start ===========================-->
+    <!--========================== Pagination Area ===========================-->
+    <div class="row" style="margin-top: -10px;">
+      <div class="col-md-6 col-sm-6 col-xs-12 dataTables_info">
+        <span ng-show="filtered_rec.length != 0">
+          <br/>Showing
+          <span ng-hide="searchData_po_rec">{{(currentPage * pageSize) - pageSize + 1}} to
+            <span>{{((currentPage * pageSize) > filtered_rec.length ? filtered_rec.length : (currentPage * pageSize))}}</span> from
+          </span>
+           {{filtered_rec.length}} records
+          <span ng-show="searchData_po_rec && filtered_rec.length > pageSize">in all pages </span>
+          <span ng-show="searchData_po_rec">({{filtered_rec.length}} from {{adjustmentData.length}} total records)</span>
+          <br/><br/>
+        </span>
+      </div><!--End col-md-6-->
+      <div class="col-md-6 col-sm-6 col-xs-12" style="text-align:right">
+        <dir-pagination-controls pagination-id="po_rec" boundary-links="true" on-page-change=""></dir-pagination-controls>
+      </div><!--End col-md-6-->
+    </div><!--End Row-->
+    <!--======================== /End Pagination Area ========================-->
+
+  </span>
+
+
+</div><!--End container-->

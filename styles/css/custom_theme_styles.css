@@ -1,0 +1,61 @@
+.smart-style-3 #header{
+	 background-image: url('../img/app/header-background.jpg');
+background-image: linear-gradient(to bottom,#f0f0f0,#ae1a2000,#e8e8e8);
+    border-bottom: 1px solid #d7d7d7 !important;
+    background-color: #ffffff;
+    
+    box-shadow:0px 0px 10px #999 !important;
+}
+
+.smart-style-1 #logo-group {
+    /* background: #f1f1f1!important;
+    text-align: center; */
+    /* width: 341px; */
+}
+
+.smart-style-3.fixed-ribbon #ribbon, .smart-style-1.fixed-ribbon #ribbon{
+    display: none;
+}
+.fixed-ribbon #content{
+    padding-top:20px
+}
+#logo {
+    margin-top: 9px;
+}
+.smart-style-3 #logo-group span#activity, .smart-style-3 .btn-header>:first-child>a{
+	background: linear-gradient(to bottom,#efb51a,#efb417);
+    border: 1px solid #a51e236e;
+}
+.fixed-navigation #left-panel {
+    padding-top: 55px !important;
+}
+
+body:not(.menu-on-top).desktop-detected{
+	min-height: unset !important;
+}
+
+
+.smart-style-3 .page-footer{
+    background: #f2f2f2;
+}
+.footer-text{
+    color: #92a2a8;
+    font-weight: bold;
+}
+
+
+/*Notification Drop Down*/
+.ajax-dropdown{
+    height: 275px;
+}
+.ajax-notifications{
+    height:254px
+}
+
+
+/*Radio Styles*/
+label input[type=checkbox].checkbox+span:before, label input[type=radio].radiobox+span:before{margin-right:7px;}
+label input[type=checkbox].checkbox+span, label input[type=radio].radiobox+span{padding:7px;}
+
+/*Datepicker*/
+.ui-datepicker{z-index:100 !important;}

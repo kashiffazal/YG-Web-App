@@ -1,0 +1,151 @@
+<div>
+  <!--======================= Filter and item per page ======================-->
+  <div class="row">
+    <div class="col-md-2 col-sm-4 col-xs-12">
+      <label for="search">Search:</label>
+      <input ng-model="searchData_so_rec" class="form-control" placeholder="Filter data">
+    </div><!--End col-md-2-->
+    <div class="col-md-8 col-sm-4 col-xs-12"></div><!--End col-md-8-->
+    <div class="col-md-2 col-sm-4 col-xs-12" style="text-align:right">
+      <label for="search">Items per page:</label>
+      <input type="number" min="1" max="100" class="form-control" ng-model="pageSize_so_rec">
+    </div><!--End col-md-2-->
+  </div><!--End Row-->
+  <br/>
+  <!--==================== /End Filter and item per page ====================-->
+  <!--============================= Table Start =============================-->
+  <div id="no-more-tables" style="border:0px solid red;overflow-x: initial;">
+
+    <table class="table table-bordered table-striped table-condensed table-hover">
+      <thead>
+        <tr class="sortHeading">
+            <th width="8%"><div ng-click="sort_so_rec('so_delivery_date')">Date <span ng-class="(sortType_so_rec == 'po_receive_date' && sortReverse_so_rec) ? 'fa fa-sort-asc' : (sortType_so_rec == 'po_receive_date' && !sortReverse_so_rec) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="13%"><div ng-click="sort_so_rec('so_number')">SO Number<span ng-class="(sortType_so_rec == 'so_number' && sortReverse_so_rec) ? 'fa fa-sort-desc' : (sortType_so_rec == 'so_number' && !sortReverse_so_rec) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="13%"><div ng-click="sort_so_rec('number_of_bags')">No of Bags<span ng-class="(sortType_so_rec == 'number_of_bags' && sortReverse_so_rec) ? 'fa fa-sort-desc' : (sortType_so_rec == 'number_of_bags' && !sortReverse_so_rec) ? 'fa fa-sort-asc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="12%"><div ng-click="sort_so_rec('weight')">Weight<span ng-class="(sortType_so_rec == 'weight' && sortReverse_so_rec) ? 'fa fa-sort-asc' : (sortType_so_rec == 'weight' && !sortReverse_so_rec) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="13%"><div ng-click="sort_so_rec('po_number')">PO Number<span ng-class="(sortType_so_rec == 'po_number' && sortReverse_so_rec) ? 'fa fa-sort-asc' : (sortType_so_rec == 'po_number' && !sortReverse_so_rec) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="15%"><div ng-click="sort_so_rec('lot_number')">Lot Number<span ng-class="(sortType_so_rec == 'lot_number' && sortReverse_so_rec) ? 'fa fa-sort-asc' : (sortType_so_rec == 'lot_number' && !sortReverse_so_rec) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="17%"><div ng-click="sort_so_rec('godown_abbr')">Godown<span ng-class="(sortType_so_rec == 'godown_abbr' && sortReverse_so_rec) ? 'fa fa-sort-asc' : (sortType_so_rec == 'godown_abbr' && !sortReverse_so_rec) ? 'fa fa-sort-desc' : 'fa fa-unsorted'"></span></div></th>
+            <th width="5%">Action</th>
+        </tr>
+      </thead>
+      <tbody class="fadeInUp animated" ng-hide="filtered_rec.length != 0"><tr><td colspan="9"><div class="noRecordFoundError">No Record Found</div></td></tr></tbody>
+      <tbody ng-show="filtered_rec.length != 0" class="fs-12">
+        <tr pagination-id="so_rec" dir-paginate="data in filtered_rec = (dataReceived | filter:searchData_so_rec) | orderBy:sortType_so_rec:sortReverse_so_rec | itemsPerPage: pageSize_so_rec track by $index" current-page="currentPage_so_rec">
+            <td data-title="Date">{{data.so_delivery_date}}</td>
+            <td data-title="SO Number">{{data.so_number}}</td>
+            <td data-title="No of Bags">{{data.number_of_bags}}</td>
+            <td data-title="Weight">{{data.weight}}</td>
+            <td data-title="PO Number">{{(data.po_number ? data.po_number : '-')}}</td>
+            <td data-title="Lot Number">{{(data.lot_number ? data.lot_number : '-')}}</td>
+            <td data-title="Godown">{{(data.godown_name ? data.godown_name : '-')}}</td>
+            <td data-title="Action">
+              <div class="btn-group dropdown ng-scope" data-dropdown="" dropdown="">
+                  <button class="btn btn-primary btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><span class="fa fa-tasks"></span> <span class="caret"></span></button>
+                  <ul class="dropdown-menu pull-right">
+                      <li><a href="" ng-click="getViewData(data,'so_received_modal');">View Details</a></li>
+                      <!-- <li><a href="#/receiveSaleOrder/{{data.so_ref_id}}/{{data.id}}">Edit</a></li> -->
+                      <li><a ng-click="edit_so(data)" href="">Edit</a></li>
+                  </ul>
+              </div>
+            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div><!--End no-more-tables-->
+  <!--========================== /End Table Start ===========================-->
+  <!--========================== Pagination Area ===========================-->
+  <div class="row" style="margin-top: -10px;">
+    <div class="col-md-6 col-sm-6 col-xs-12 dataTables_info">
+      <span ng-show="filtered_rec.length != 0">
+        <br/>Showing
+        <span ng-hide="searchData_so_rec">{{(currentPage_so_rec * pageSize_so_rec) - pageSize_so_rec + 1}} to
+          <span>{{((currentPage_so_rec * pageSize_so_rec) > filtered_rec.length ? filtered_rec.length : (currentPage_so_rec * pageSize_so_rec))}}</span> from
+        </span>
+         {{filtered_rec.length}} records
+        <span ng-show="searchData_so_rec && filtered_rec.length > pageSize_so_rec">in all pages </span>
+        <span ng-show="searchData_so_rec">(filtered_rec from {{dataReceived.length}} total records)</span>
+        <br/><br/>
+      </span>
+    </div><!--End col-md-6-->
+    <div class="col-md-6 col-sm-6 col-xs-12" style="text-align:right">
+      <dir-pagination-controls pagination-id="so_rec" boundary-links="true" on-page-change=""></dir-pagination-controls>
+    </div><!--End col-md-6-->
+  </div><!--End Row-->
+  <!--======================== /End Pagination Area ========================-->
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="so_received_modal" role="dialog" aria-labelledby="videDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                        &times;
+                    </button>
+                    <h4 class="modal-title" id="videDetailModalLabel">View Details</h4>
+                </div>
+                <div class="modal-body">
+
+                  <h2>SO # {{singleData.so_number}}</h2>
+                  <hr/>
+
+                  <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Delivery Date:</b><br/>{{singleData.so_delivery_date}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Truck No:</b><br/>{{singleData.truck_number}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>No of Bags:</b><br/>{{singleData.number_of_bags}}</div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Delivery From:</b><br/>{{singleData.deliveryFrom}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Delivery To (Buyer):</b><br/>{{singleData.buyer}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Weight (kg):</b><br/>{{singleData.weight}}</div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Packing (kg):</b><br/>{{singleData.packing}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Lot No:</b><br/>{{singleData.lot_number}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Godown:</b><br/>{{singleData.godown_name}} - {{singleData.godown_abbr}}</div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Delivery Against (PO No):</b><br/>{{singleData.po_number}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Transporter:</b><br/>{{singleData.transporter}}</div><!--End col-md-4-->
+                    <div class="col-md-4 col-sm-6 col-xs-12"><b>Loader:</b><br/>{{singleData.loader}}</div><!--End col-md-4-->
+                  </div><!--End Row-->
+                  <br/>
+                  <div class="row"><div class="col-md-12 col-sm-12 col-xs-12"><b>Remarks:</b><br/>{{singleData.remarks}}</div></div><!--End Row-->
+
+                </div>
+                <div class="modal-footer">
+                    <a ng-click="editData('so_received_modal','receiveSaleOrder/'+singleData.so_ref_id+'/'+singleData.id)" href="" class="btn btn-primary" >Edit</a>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+
+
+
+
+    <!--button type="button" ng-click="openModalRelation('md','myModal')" class="btn" data-toggle="modal" style="width:100%;padding-left: 4px;font-size:12px">Set Profile Picture</button-->
+    <!-- modal for Image Upload-->
+    <!--script type="text/ng-template" id="myModal">
+      <div class="modal-header">
+          <button type="button" class="close" ng-click="close()" aria-hidden="true">×</button>
+          <h4 class="modal-title">Demo modal</h4>
+      </div>
+      <div class="modal-body"><h1>Demo</h1></div>
+      <div class="modal-footer"><button class="btn btn-warning" ng-click="close()">Close</button></div>
+    </script-->
+    <!-- /End modal for Image Upload-->
+
+
+
+
+
+
+
+
+</div>

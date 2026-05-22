@@ -1,0 +1,178 @@
+<div id="content">
+	<div class="row">
+	    <big-breadcrumbs ng-hide="id" items="['Receive Purchase Order']" icon="table" class="col-xs-12 col-sm-7 col-md-7 col-lg-4"></big-breadcrumbs>
+		<big-breadcrumbs ng-show="id" items="['Receive Purchase Order','Edit']" icon="table" class="col-xs-12 col-sm-7 col-md-7 col-lg-4"></big-breadcrumbs>
+	</div><!--End Row-->
+	<hr class="mainHr"/>
+
+
+
+
+
+	<div ng-show="showLoader" class="loader-r-2">Loading Form, Please wait...</div>
+	<div ng-hide="showLoader">
+		<div class="row">
+			<div class="col-md-6 col-sm-6 col-xs-12">
+
+				<form class="custom-container select_form" ng-submit="submitForm(objModal)">
+			        <div class="row">
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Delivery Date:</label>
+			                <div class="input-group">
+			                    <input type="text" name="mydate" placeholder="Select a date" class="form-control datepicker" data-date-format="dd-mm-yy" ng-model="objModal.po_receive_date" required>
+			                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+			                </div>
+			            </section>
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Truck No:</label>
+			                <input type="text" class="form-control" placeholder="Truck No" ng-model="objModal.truck_number">
+			            </section>
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>No of Bags:</label>
+			                <input type="text" class="form-control" placeholder="No of bags" ng-model="objModal.number_of_bags" onkeypress='return isNumberDot(event)' required>
+			            </section>
+			        </div><!--End Row-->
+			        <br/>
+			        <div class="row">
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Deliver From:</label>
+					        <select ng-model="deliveryIndex" wb-select2-mod required ng-change="setDeliveryFrom(deliveryIndex)" ng-disabled="deliveryFrom.length == 0 || so_rec_disable">
+				                <option value="">-Select-</option>
+				                <option ng-repeat="delivery in deliveryFrom" value="{{$index}}">{{delivery.name}}</option>
+					        </select>
+			            </section>
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Delivery Against (SO No):</label>
+			            	<input type="text" class="form-control" placeholder="Delivery by SO" ng-model="so_list.so_number" ng-required="!objModal.lot_number" readonly>
+			            </section>
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Weight (kg):</label>
+			                <input type="text" class="form-control" placeholder="Weight" ng-model="objModal.weight" ng-value="(so_list.so_number ? poDetailModal.quantity : '' )" ng-readonly="deliveryFrom.length >= 1 || so_list.so_number" onkeypress='return isNumberDot(event)' ng-change="checkAmount(objModal.weight,poDetailModal.remainWeight)" required>
+							<span ng-show="!so_list.so_number && poDetailModal.remainWeight" class="availWeight">AW : {{poDetailModal.remainWeight}}</span>
+							<span ng-show="soReceiveWeightDiffError" class="availWeight" style="color:red">{{soReceiveWeightDiffError}}</span>
+			            </section>
+			        </div><!--End Row-->
+			        <br/>
+			        <div class="row">
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Packing (kg):</label>
+							<select ng-model="objModal.packing_ref_id" ng-disabled="so_list.so_number" wb-select2 required>
+							    <option value="">-Select-</option>
+							    <option ng-repeat="packing in listData.packing" value="{{packing.id}}">{{packing.title}}</option>
+							</select>
+			            </section>
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Godown:</label>
+					        <select ng-model="objModal.godown_ref_id" wb-select2 required ng-disabled="so_list.so_number" ng-change="get_lot_list(listData.godown,'id',objModal.godown_ref_id,'lot_numbers',true)">
+				                <option value="">-Select-</option>
+				                <option ng-repeat="godown in listData.godown" value="{{godown.id}}">{{godown.godown_name}}</option>
+					        </select>
+					        <!-- -{{objModal.godown_ref_id.split('=>')[1]}}-
+					        -{{ listData.godown[objModal.godown_ref_id.split('=>')[1]]['lot_numbers'] }}- -->
+			            </section>
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Lot No: 
+			            		<a href="" ng-hide="so_list.so_number" class="fs-11" ng-click="lot_toggle = !lot_toggle; objModal.lot_number = '';show_lot_error_msg=false">
+			            			<span ng-hide="lot_toggle">(Add in existing lot)</span>
+			            			<span ng-show="lot_toggle">(Add in new lot)</span>
+			            		</a>
+			            	</label>
+			            	<span ng-if="lot_toggle">
+			                	<input type="text" class="form-control" ng-change="check_lot_number(objModal.lot_number)" placeholder="Lot Number" ng-model="objModal.lot_number" ng-disabled="so_list.so_number || !lot_toggle || !objModal.godown_ref_id" ng-required="!so_list.so_number">
+			                	<span ng-show="show_lot_error_msg" class="lot_error">Lot is not available</span>
+			            	</span>
+			            	<span ng-if="!lot_toggle">
+								<select ng-model="objModal.lot_number" ng-disabled="so_list.so_number || lot_toggle || !objModal.godown_ref_id" ng-required="!so_list.so_number" wb-select2>
+								    <option value="">-Select-</option>
+								    <option ng-repeat="l_list in lot_list" value="{{l_list}}">{{l_list}}</option>
+								</select>
+							</span>
+							
+			            </section>
+			        </div><!--End Row-->
+			        <br/>
+			        <div class="row">
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Transporter:</label>
+					        <select class="form-control" ng-model="objModal.transporter_ref_id" wb-select2 required >
+				                <option value="">-Select-</option>
+				                <option ng-repeat="transporter in listData.transporter" value="{{transporter.id}}">{{transporter.transporter_name}}</option>
+					        </select>
+			            </section>
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Loader:</label>
+					        <select class="form-control" ng-model="objModal.loader_ref_id" wb-select2 required ng-disabled="objModal.so_number">
+				                <option value="">-Select-</option>
+				                <option ng-repeat="loader in listData.loader" value="{{loader.id}}">{{loader.loader_name}}</option>
+					        </select>
+			            </section>
+			            <section class="col-md-4 col-sm-12 col-xs-12">
+			            	<label>Remarks:</label>
+			                <input type="text" class="form-control" placeholder="Remarks" ng-model="objModal.remarks" >
+			            </section>
+			        </div><!--End Row-->
+					<br/>
+					<hr class="formHr"/>
+			        <div style="text-align:right">
+						<span ng-show="submitLoader">Please wait...</span>
+						<b style="font-size: 12px;color: red;">{{(wearHouseWeight && wearHouseWeight != objModal.weight ? 'Received Weight : '+wearHouseWeight : '')}}</b>
+						<button type="submit" class="btn btn-primary" ng-disabled="submitLoader || (deliveryFrom.length == 0 && disableBtn) || show_lot_error_msg">
+							<img ng-show="submitLoader" src="styles/img/app/round-loader_1-w.gif" width="17px">
+							<span ng-hide="id">Submit</span>
+							<span ng-show="id">Update</span>
+						</button>
+					</div>
+				</form>
+
+			</div><!--End col-md-6-->
+			<div class="col-md-6 col-sm-6 col-xs-12">
+				<div class="poDdetailBox">
+					<h3>PO # {{poDetailModal.po_number}}</h3>
+					<div class="row">
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Date:</b><br/>{{poDetailModal.po_date}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Seller:</b><br/>{{poDetailModal.seller}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Buyer:</b><br/>{{poDetailModal.buyer}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Broker:</b><br/>{{poDetailModal.broker}}</div><!--End col-md-3-->
+					</div><!--End Row-->
+					<br/>
+					<div class="row">
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>File Reference:</b><br/>{{poDetailModal.file_reference}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Item:</b><br/>{{poDetailModal.item}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Origin:</b><br/>{{poDetailModal.origin}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Variety:</b><br/>{{poDetailModal.variety}}</div><!--End col-md-3-->
+					</div><!--End Row-->
+					<br/>
+					<div class="row">
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Packing:</b><br/>{{poDetailModal.packing}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Quantity:</b><br/>{{poDetailModal.quantity}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Purchase Price:</b><br/>{{poDetailModal.purchase_price}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Market Price:</b><br/>{{poDetailModal.market_price}}</div><!--End col-md-3-->
+					</div><!--End Row-->
+					<br/>
+					<div class="row">
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Term in Days:</b><br/>{{poDetailModal.termDays}}</div><!--End col-md-3-->
+						<div class="col-md-3 col-sm-6 col-xs-6"><b>Term Date:</b><br/>{{poDetailModal.termDate}}</div><!--End col-md-3-->
+						<div class="col-md-6 col-sm-12 col-xs-12">
+
+							<table border="0" width="100%">
+								<tr>
+									<td><b>Delivery From:</b></td>
+									<td><b>Quantity:</b></td>
+								</tr>
+								<tr ng-repeat="df in poDetailModal.deliveryFrom_ref_id.split(',') track by $index">
+									<td width="55%">{{poDetailModal.deliveryFrom.split(',')[$index]}}</td>
+									<td width="45%"> {{poDetailModal.delivety_qty.split(',')[$index]}}</td>
+								</tr>
+							</table>
+
+
+						</div><!--End col-md-6-->
+					</div><!--End Row-->
+					<br/>
+					<div class="row"><div class="col-md-12 col-sm-12 col-xs-12"><b>Remarks:</b><br/>{{poDetailModal.remarks}}</div></div><!--End Row-->
+				</div><!--End poDdetailBox class-->
+			</div><!--End col-md-6-->
+		</div><!--End Row-->
+	</div><!--End custom-container-->
+
+</div><!--End container-->
